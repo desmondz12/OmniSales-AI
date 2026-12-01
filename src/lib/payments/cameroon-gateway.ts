@@ -152,7 +152,7 @@ export async function initiateCameroonPayment(
   } = input;
 
   const transactionId = `txn_${provider}_${Date.now()}`;
-  const appBaseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const appBaseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://csales.net";
   let checkoutUrl = `${appBaseUrl}/pay/${transactionId}`;
   const normalizedPhone = normalizeCameroonPhone(customerPhone);
 

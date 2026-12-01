@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
 
   const clientKey = process.env.TIKTOK_CLIENT_KEY || process.env.TIKTOK_APP_ID;
   const appUrl =
-    process.env.NEXT_PUBLIC_APP_URL || "https://omni-sales-ai.vercel.app";
+    process.env.NEXT_PUBLIC_APP_URL || "https://csales.net";
   const redirectUri = `${appUrl}/api/auth/tiktok/callback`;
 
   if (!clientKey) {

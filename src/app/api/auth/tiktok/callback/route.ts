@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   const errorDescription = searchParams.get("error_description");
 
   const appUrl =
-    process.env.NEXT_PUBLIC_APP_URL || "https://omni-sales-ai.vercel.app";
+    process.env.NEXT_PUBLIC_APP_URL || "https://csales.net";
 
   if (error || !code) {
     const errorRedirect = new URL("/dashboard/channels", appUrl);
