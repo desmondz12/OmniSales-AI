@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { isSuperAdminUser } from "@/lib/constants/app";
 
 export default async function AdminLayout({
   children,
@@ -23,8 +24,8 @@ export default async function AdminLayout({
     redirect("/login?redirectTo=/admin");
   }
 
-  // If a business client tries to access super admin, route them back to client dashboard
-  if (demoRole === "business_client" && !user) {
+  // Enforce admin-level access server-side
+  if (!isSuperAdminUser(user, demoRole)) {
     redirect("/dashboard");
   }
 

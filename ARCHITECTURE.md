@@ -8,7 +8,10 @@
 ---
 
 ## 1. Live Environment & Stack
-- **Production URL:** `https://kairozi.com` (with `www.kairozi.com` redirecting 308 → `kairozi.com`; Vercel alias `https://omni-sales-ai.vercel.app` also active)
+- **Production Domains:**
+  - `https://kairozi.com` (main public marketing website, `/pay/[id]`, `/api/*`, `/auth/*`; `www.kairozi.com` redirects 308 → `kairozi.com`)
+  - `https://dashboard.kairozi.com` (Client / Merchant Dashboard — rewrites `/` → `/dashboard`)
+  - `https://admin.kairozi.com` (Super Admin Command Center — rewrites `/` → `/admin`, restricted to admin-level users via `isSuperAdminUser`)
 - **GitHub Repository:** `https://github.com/desmondz12/OmniSales-AI.git` (`main` branch, auto-deploys to Vercel)
 - **Default Workspace UUID:** `f7d05015-fecc-4602-816c-ad5bf96e144f` (`DEFAULT_WORKSPACE_ID` in `src/lib/constants/app.ts`)
 - **Database & Auth:** Supabase (`https://gshdkflcrwjunltgythb.supabase.co`)
@@ -47,3 +50,4 @@
 - **2026-11-25 — TikTok OAuth Hardened:** Removed simulated token fallback (`simulated_tt_token_*`) and demo handles (`@musastore_deals`). Now fails loudly if `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET` are missing. Uses `DEFAULT_WORKSPACE_ID` constant instead of hardcoded string.
 - **2026-12-01 — Custom Domain `csales.net`:** Attached `csales.net` (and `www.csales.net` 308 → `csales.net`) to Vercel, updated `NEXT_PUBLIC_APP_URL=https://csales.net` in Vercel (`production`, `preview`), and updated all OAuth/payment fallback URLs to `https://csales.net`.
 - **2026-12-07 — Rebrand to Kairozi & Domain `kairozi.com`:** Rebranded the software from **OmniSales AI** to **Kairozi** (inspired by *Kairos*), attached `kairozi.com` + `www.kairozi.com` (308 → `kairozi.com`) to Vercel, set `NEXT_PUBLIC_APP_URL=https://kairozi.com` (`production`, `preview`), and updated all UI copy, metadata, AI instructions, and OAuth/payment URLs.
+- **2026-12-07 — Multi-Subdomain Architecture:** Added `dashboard.kairozi.com` (client dashboard) and `admin.kairozi.com` (admin-only portal) in Vercel and `src/lib/supabase/middleware.ts`, with `isSuperAdminUser()` enforced in both middleware and `src/app/admin/layout.tsx`.
