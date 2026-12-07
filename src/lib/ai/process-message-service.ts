@@ -149,7 +149,7 @@ export async function processCustomerMessage(
   if (geminiApiKey) {
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
-      const systemInstruction = `Tu es Nathalie, conseillère commerciale et agente IA d'élite pour les entreprises camerounaises sur OmniSales AI (Boutique de référence à Douala/Yaoundé).
+      const systemInstruction = `Tu es Nathalie, conseillère commerciale et agente IA d'élite pour les entreprises camerounaises sur Kairozi (Boutique de référence à Douala/Yaoundé).
 Ton ton est courtois, chaleureux, professionnel, adapté au commerce au Cameroun (bilingue français et anglais).
 Tu gères les prix en Francs CFA (FCFA) et les paiements via MTN Mobile Money (*126#) et Orange Money (*150#).
 Si le client est contrarié ou prêt à payer un montant élevé, rassure-le poliment et informe-le qu'un conseiller prend le relais.

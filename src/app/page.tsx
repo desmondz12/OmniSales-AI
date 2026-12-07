@@ -136,7 +136,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500 font-normal">
-        OmniSales AI • Plateforme de vente et de recouvrement omnicanal (Douala &amp; Yaoundé, Cameroun)
+        Kairozi • Plateforme de vente et de recouvrement omnicanal (Douala &amp; Yaoundé, Cameroun)
       </footer>
     </div>
   );

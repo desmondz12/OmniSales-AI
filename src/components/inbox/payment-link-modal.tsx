@@ -32,7 +32,7 @@ function PaymentLinkModalContent({
   const [provider, setProvider] = React.useState<"momo" | "orange" | "afriland">("momo");
   const [isCopied, setIsCopied] = React.useState(false);
 
-  const generatedLink = `https://pay.omnisales.ai/fotso/${
+  const generatedLink = `https://kairozi.com/pay/fotso/${
     provider === "momo" ? "mtn_momo" : provider === "orange" ? "orange_money" : "afriland_bank"
   }_inv_${customer.id}`;
 

@@ -1,8 +1,8 @@
 import { AdminOverviewClient } from "@/components/admin/admin-overview-client";
 
 export const metadata = {
-  title: "Super Admin Command Center | OmniSales AI",
-  description: "Global SaaS owner command center for OmniSales AI",
+  title: "Super Admin Command Center | Kairozi",
+  description: "Global SaaS owner command center for Kairozi",
 };
 
 export default function AdminPage() {

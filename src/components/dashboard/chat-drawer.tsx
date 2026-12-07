@@ -44,9 +44,9 @@ function getInitialMessages(conversation: Conversation): Message[] {
         conversation_id: conversation.id,
         workspace_id: conversation.workspace_id,
         sender_type: "ai",
-        sender_name: "OmniSales AI Agent",
+        sender_name: "Kairozi AI Agent",
         content:
-          "Bonjour M. Fotso ! Ravi de vous lire. Vous pouvez payer instantanément par MTN MoMo au 671 23 45 67 ou via notre lien sécurisé : https://pay.omnisales.ai/fotso/inv-081 (550 000 FCFA). Dès réception, votre commande sera priorisée pour la livraison à Akwa vendredi !",
+          "Bonjour M. Fotso ! Ravi de vous lire. Vous pouvez payer instantanément par MTN MoMo au 671 23 45 67 ou via notre lien sécurisé : https://kairozi.com/pay/fotso/inv-081 (550 000 FCFA). Dès réception, votre commande sera priorisée pour la livraison à Akwa vendredi !",
         channel_type: channel,
         metadata: { is_automated: true },
         created_at: new Date(Date.now() - 24 * 60000).toISOString(),
@@ -83,7 +83,7 @@ function getInitialMessages(conversation: Conversation): Message[] {
         conversation_id: conversation.id,
         workspace_id: conversation.workspace_id,
         sender_type: "ai",
-        sender_name: "OmniSales AI Agent",
+        sender_name: "Kairozi AI Agent",
         content:
           "Toutes nos excuses pour ce désagrément, Boris. J'ai suspendu mes réponses automatiques et transmis votre dossier en urgence au responsable logistique pour contacter le transporteur Douala-Yaoundé immédiatement.",
         channel_type: channel,
@@ -111,7 +111,7 @@ function getInitialMessages(conversation: Conversation): Message[] {
         conversation_id: conversation.id,
         workspace_id: conversation.workspace_id,
         sender_type: "ai",
-        sender_name: "OmniSales AI Agent",
+        sender_name: "Kairozi AI Agent",
         content:
           "Hello! I am alerting our human team now. The manager will be with you shortly to assist with your request.",
         channel_type: channel,
@@ -222,7 +222,7 @@ function ChatDrawerContent({
         );
       } else {
         setReplyText(
-          `Bonjour ${customer?.name || "cher client"}, ici le service client OmniSales. Merci de votre patience ! Comment puis-je vous aider aujourd'hui ?`
+          `Bonjour ${customer?.name || "cher client"}, ici le service client Kairozi. Merci de votre patience ! Comment puis-je vous aider aujourd'hui ?`
         );
       }
     }, 800);
@@ -235,7 +235,7 @@ function ChatDrawerContent({
       workspace_id: conversation.workspace_id,
       sender_type: "human",
       sender_name: "Jean-Luc (Gérant)",
-      content: `Voici votre lien de paiement sécurisé MoMo / Orange Money de ${(customer?.total_owed || 550000).toLocaleString("fr-FR")} FCFA : https://pay.omnisales.ai/fotso/checkout. Reçu instantané généré dès confirmation.`,
+      content: `Voici votre lien de paiement sécurisé MoMo / Orange Money de ${(customer?.total_owed || 550000).toLocaleString("fr-FR")} FCFA : https://kairozi.com/pay/fotso/checkout. Reçu instantané généré dès confirmation.`,
       channel_type: conversation.channel_type,
       metadata: { payment_link: true },
       created_at: new Date().toISOString(),

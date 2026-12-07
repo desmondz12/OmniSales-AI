@@ -96,7 +96,7 @@ export function CopilotBar({
           "Analyse de 14 interactions TikTok cette nuit. 6 prospects ont demandé les tarifs du pack créateur pour Douala et Garoua ; catalogue PDF et modalités d'expédition envoyés.";
         actionText = "Lien catalogue et expédition transmis à 6 prospects TikTok.";
       } else {
-        responseText = `OmniSales AI a exécuté votre consigne : "${currentQuery}". Tous les canaux et fiches clients sont à jour.`;
+        responseText = `Kairozi a exécuté votre consigne : "${currentQuery}". Tous les canaux et fiches clients sont à jour.`;
         actionText = "Instruction traitée et enregistrée avec succès.";
       }
 
@@ -196,7 +196,7 @@ export function CopilotBar({
                 </span>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-900 tracking-tight">
-                    OmniSales AI Co-Pilot
+                    Kairozi Co-Pilot
                   </h4>
                   <p className="text-[10px] text-slate-400 font-normal">{activeResult.timestamp}</p>
                 </div>

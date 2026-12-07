@@ -384,11 +384,11 @@ export function InboxShell({
         activeCustomer.name === "Chiamaka Nwosu"
       ) {
         setReplyText(
-          "Bonjour Danielle, bien reçu pour votre promesse de paiement à 16h ! Voici votre lien rapide MoMo / OM pour solder dès réception : https://pay.omnisales.ai/fotso/inv-068. Excellente journée à vous !"
+          "Bonjour Danielle, bien reçu pour votre promesse de paiement à 16h ! Voici votre lien rapide MoMo / OM pour solder dès réception : https://kairozi.com/pay/fotso/inv-068. Excellente journée à vous !"
         );
       } else {
         setReplyText(
-          `Bonjour ${activeCustomer.name}, ici l'équipe OmniSales Douala ! Merci de nous avoir contactés. En quoi puis-je vous aider aujourd'hui ?`
+          `Bonjour ${activeCustomer.name}, ici l'équipe Kairozi Douala ! Merci de nous avoir contactés. En quoi puis-je vous aider aujourd'hui ?`
         );
       }
     }, 750);

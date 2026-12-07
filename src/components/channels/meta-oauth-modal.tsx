@@ -85,7 +85,7 @@ export function MetaOAuthModal({
 
           <p className="mt-2 text-xs text-slate-500 max-w-xs leading-relaxed">
             {isInstagram
-              ? "Sign in with Facebook to choose the Instagram Business account you want OmniSales AI to manage."
+              ? "Sign in with Facebook to choose the Instagram Business account you want Kairozi to manage."
               : "Sign in with your Facebook account to choose the Page you want to connect."}
           </p>
 

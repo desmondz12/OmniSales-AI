@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
 
   const appId = process.env.META_APP_ID || process.env.FACEBOOK_APP_ID;
   const appUrl =
-    process.env.NEXT_PUBLIC_APP_URL || "https://csales.net";
+    process.env.NEXT_PUBLIC_APP_URL || "https://kairozi.com";
   const redirectUri = `${appUrl}/api/auth/meta/callback`;
 
   if (!appId) {

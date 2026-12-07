@@ -91,7 +91,7 @@ export function InvoiceModal({
       .map((it) => `• ${it.quantity}x ${it.description} — ${(it.quantity * it.unitPrice).toLocaleString("fr-FR")} FCFA`)
       .join("\n");
 
-    const message = `📄 Facture Officielle #${invNumber} émise pour ${customer.name} :\n\n${lineItemDetails}\n\nTotal Dû : ${totalAmount.toLocaleString("fr-FR")} FCFA\nDate d'échéance : ${dueDate}\nPaiement MoMo / Orange Money : https://pay.omnisales.ai/fotso/${invNumber.toLowerCase()}`;
+    const message = `📄 Facture Officielle #${invNumber} émise pour ${customer.name} :\n\n${lineItemDetails}\n\nTotal Dû : ${totalAmount.toLocaleString("fr-FR")} FCFA\nDate d'échéance : ${dueDate}\nPaiement MoMo / Orange Money : https://kairozi.com/pay/fotso/${invNumber.toLowerCase()}`;
 
     onInsertInvoice(message);
     onClose();

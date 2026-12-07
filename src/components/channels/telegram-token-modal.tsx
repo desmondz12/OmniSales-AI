@@ -237,7 +237,7 @@ export function TelegramTokenModal({
                         Configuration du Webhook...
                       </p>
                       <p className="text-[11px] text-slate-500">
-                        Synchronisation avec OmniSales
+                        Synchronisation avec Kairozi
                       </p>
                     </>
                   )}

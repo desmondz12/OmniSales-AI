@@ -243,7 +243,7 @@ export function WhatsAppQRModal({
                         Synchronisation des contacts...
                       </p>
                       <p className="text-[11px] text-slate-500">
-                        Association à OmniSales Nissi Exploits
+                        Association à Kairozi Nissi Exploits
                       </p>
                     </>
                   )}
@@ -308,7 +308,7 @@ export function WhatsAppQRModal({
               </p>
               <p>1. Ouvrez WhatsApp sur votre smartphone</p>
               <p>2. Allez dans <strong>Réglages &gt; Appareils connectés &gt; Connecter un appareil</strong></p>
-              <p>3. Pointez votre appareil photo sur ce QR code pour synchroniser OmniSales</p>
+              <p>3. Pointez votre appareil photo sur ce QR code pour synchroniser Kairozi</p>
             </div>
 
             {/* Instant Pairing Action Button */}
@@ -365,7 +365,7 @@ export function WhatsAppQRModal({
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
               <span className="font-semibold text-slate-800">
-                Webhook OmniSales pour Meta Developer Console :
+                Webhook Kairozi pour Meta Developer Console :
               </span>
               <p className="mt-1 font-mono text-[11px] text-emerald-700 break-all">
                 https://your-domain.com/api/webhooks/meta

@@ -3,7 +3,7 @@ import "./globals.css";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 
 export const metadata: Metadata = {
-  title: "OmniSales AI — Ventes & Recouvrement IA Omnicanal",
+  title: "Kairozi — Ventes & Recouvrement IA Omnicanal",
   description: "Plateforme IA de vente, CRM et recouvrement omnicanal (WhatsApp, Instagram, Messenger, TikTok, Telegram) pour le Cameroun et l'Afrique Centrale.",
 };
 

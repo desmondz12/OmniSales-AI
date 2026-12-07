@@ -1,4 +1,4 @@
-# OmniSales AI — Live Production Architecture & Design Decisions
+# Kairozi — Live Production Architecture & Design Decisions
 
 > **CRITICAL RULE: THIS APPLICATION IS IN LIVE PRODUCTION.**
 > - **NO demo/simulated OAuth flows**, NO fake handles (e.g., `@musaretail_ng`, `Musa Retail Hub`), and NO silent fallbacks that pretend an account connected when credentials/tokens failed.
@@ -8,7 +8,7 @@
 ---
 
 ## 1. Live Environment & Stack
-- **Production URL:** `https://csales.net` (with `www.csales.net` redirecting 308 → `csales.net`; Vercel alias `https://omni-sales-ai.vercel.app` also active)
+- **Production URL:** `https://kairozi.com` (with `www.kairozi.com` redirecting 308 → `kairozi.com`; Vercel alias `https://omni-sales-ai.vercel.app` also active)
 - **GitHub Repository:** `https://github.com/desmondz12/OmniSales-AI.git` (`main` branch, auto-deploys to Vercel)
 - **Default Workspace UUID:** `f7d05015-fecc-4602-816c-ad5bf96e144f` (`DEFAULT_WORKSPACE_ID` in `src/lib/constants/app.ts`)
 - **Database & Auth:** Supabase (`https://gshdkflcrwjunltgythb.supabase.co`)
@@ -46,3 +46,4 @@
 - **2026-11-25 — Meta OAuth config_id Support:** `src/app/api/auth/meta/authorize/route.ts` now supports Facebook Login for Business via `config_id` (set `META_CONFIG_ID_MESSENGER` / `META_CONFIG_ID_INSTAGRAM` env vars). Without config_id, falls back to raw scope parameters. Removed the simulated "seamless_connect" fallback when `META_APP_ID` is missing — now shows an actionable error.
 - **2026-11-25 — TikTok OAuth Hardened:** Removed simulated token fallback (`simulated_tt_token_*`) and demo handles (`@musastore_deals`). Now fails loudly if `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET` are missing. Uses `DEFAULT_WORKSPACE_ID` constant instead of hardcoded string.
 - **2026-12-01 — Custom Domain `csales.net`:** Attached `csales.net` (and `www.csales.net` 308 → `csales.net`) to Vercel, updated `NEXT_PUBLIC_APP_URL=https://csales.net` in Vercel (`production`, `preview`), and updated all OAuth/payment fallback URLs to `https://csales.net`.
+- **2026-12-07 — Rebrand to Kairozi & Domain `kairozi.com`:** Rebranded the software from **OmniSales AI** to **Kairozi** (inspired by *Kairos*), attached `kairozi.com` + `www.kairozi.com` (308 → `kairozi.com`) to Vercel, set `NEXT_PUBLIC_APP_URL=https://kairozi.com` (`production`, `preview`), and updated all UI copy, metadata, AI instructions, and OAuth/payment URLs.

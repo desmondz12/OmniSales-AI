@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
       customerName,
       customerPhone,
       amount,
-      description = "Paiement commande OmniSales AI",
+      description = "Paiement commande Kairozi",
       provider = "momo",
       invoiceId,
     } = body;

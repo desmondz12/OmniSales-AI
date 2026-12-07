@@ -1,7 +1,7 @@
 import { GlobalLogsClient } from "@/components/admin/global-logs-client";
 
 export const metadata = {
-  title: "Global Webhook & AI Logs | OmniSales AI Super Admin",
+  title: "Global Webhook & AI Logs | Kairozi Super Admin",
   description: "Live feed of inbound webhooks, Gemini triage decisions, token usage, and billing events",
 };
 

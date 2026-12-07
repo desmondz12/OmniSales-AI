@@ -26,7 +26,7 @@ export default function GlobalError({
           Une erreur temporaire est survenue
         </h2>
         <p className="mt-2 text-sm text-slate-500 leading-relaxed">
-          Le serveur OmniSales AI a rencontré un événement inattendu. Vos données et canaux restent protégés.
+          Le serveur Kairozi a rencontré un événement inattendu. Vos données et canaux restent protégés.
         </p>
 
         {error.message && (

@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
 
   const clientKey = process.env.TIKTOK_CLIENT_KEY || process.env.TIKTOK_APP_ID;
   const appUrl =
-    process.env.NEXT_PUBLIC_APP_URL || "https://csales.net";
+    process.env.NEXT_PUBLIC_APP_URL || "https://kairozi.com";
   const redirectUri = `${appUrl}/api/auth/tiktok/callback`;
 
   if (!clientKey) {

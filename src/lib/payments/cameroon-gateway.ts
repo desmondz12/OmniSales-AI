@@ -152,7 +152,7 @@ export async function initiateCameroonPayment(
   } = input;
 
   const transactionId = `txn_${provider}_${Date.now()}`;
-  const appBaseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://csales.net";
+  const appBaseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://kairozi.com";
   let checkoutUrl = `${appBaseUrl}/pay/${transactionId}`;
   const normalizedPhone = normalizeCameroonPhone(customerPhone);
 
@@ -207,7 +207,7 @@ export async function initiateCameroonPayment(
   if (!instructions) {
     if (provider === "momo") {
       instructions = `Un prompt USSD va s'afficher sur votre téléphone MTN. Tapez votre code secret MTN Mobile Money (*126#) pour valider ${amount.toLocaleString("fr-FR")} FCFA.`;
-      ussdPrompt = `*126# -> Confirmez ${amount} FCFA vers OmniSales Nissi Exploits`;
+      ussdPrompt = `*126# -> Confirmez ${amount} FCFA vers Kairozi Nissi Exploits`;
     } else if (provider === "orange") {
       instructions = `Composez #150*50# sur votre numéro Orange Money pour générer votre code OTP de sécurité à 4 chiffres afin de valider le règlement de ${amount.toLocaleString("fr-FR")} FCFA.`;
       ussdPrompt = `#150*50# pour générer le code de paiement`;

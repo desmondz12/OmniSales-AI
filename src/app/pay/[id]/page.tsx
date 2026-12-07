@@ -58,7 +58,7 @@ export default function CheckoutPage() {
         <div className="border-b border-slate-100 p-6 text-center">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 mb-3">
             <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Paiement Sécurisé OmniSales AI</span>
+            <span>Paiement Sécurisé Kairozi</span>
           </div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">Nissi Exploits Cameroun</h1>
           <p className="text-xs text-slate-500 mt-1">Facture / Acompte commande Akwa Douala</p>
