@@ -11,7 +11,7 @@
 - **Production Domains:**
   - `https://kairozi.com` (main public marketing website, `/pay/[id]`, `/api/*`, `/auth/*`; `www.kairozi.com` redirects 308 → `kairozi.com`)
   - `https://dashboard.kairozi.com` (Client / Merchant Dashboard — rewrites `/` → `/dashboard`)
-  - `https://admin.kairozi.com` (Super Admin Command Center — rewrites `/` → `/admin`, restricted to admin-level users via `isSuperAdminUser`)
+  - `https://admin.kairozi.com` (Super Admin Command Center — rewrites `/` → `/admin`, strictly restricted to `codercoderdev@gmail.com` via `isSuperAdminUser`)
 - **GitHub Repository:** `https://github.com/desmondz12/OmniSales-AI.git` (`main` branch, auto-deploys to Vercel)
 - **Default Workspace UUID:** `f7d05015-fecc-4602-816c-ad5bf96e144f` (`DEFAULT_WORKSPACE_ID` in `src/lib/constants/app.ts`)
 - **Database & Auth:** Supabase (`https://gshdkflcrwjunltgythb.supabase.co`)

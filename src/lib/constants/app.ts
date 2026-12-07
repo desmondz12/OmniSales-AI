@@ -21,15 +21,12 @@ export const ROUTES = {
   DASHBOARD: "/dashboard",
 } as const;
 
-const DEFAULT_ADMIN_EMAILS = [
-  "codercoderdev@gmail.com",
-  "admin@kairozi.com",
-  "admin@omnisales.cm",
-];
+const DEFAULT_ADMIN_EMAILS = ["codercoderdev@gmail.com"];
 
 /**
- * Checks whether the current user/session holds Super Admin privileges
+ * Checks whether the current authenticated user holds Super Admin privileges
  * required for admin.kairozi.com and /admin routes.
+ * Restricted strictly to codercoderdev@gmail.com (plus optional ADMIN_EMAILS).
  */
 export function isSuperAdminUser(
   user: {
@@ -37,20 +34,9 @@ export function isSuperAdminUser(
     app_metadata?: Record<string, unknown>;
     user_metadata?: Record<string, unknown>;
   } | null | undefined,
-  demoRole?: string | null
+  _demoRole?: string | null
 ): boolean {
-  if (demoRole === "super_admin") return true;
-  if (!user) return false;
-
-  const appRole = user.app_metadata?.role;
-  const userRole = user.user_metadata?.role;
-  if (
-    appRole === "super_admin" ||
-    appRole === "admin" ||
-    userRole === "super_admin"
-  ) {
-    return true;
-  }
+  if (!user?.email) return false;
 
   const configuredAdmins = (process.env.ADMIN_EMAILS || "")
     .split(",")
@@ -58,5 +44,5 @@ export function isSuperAdminUser(
     .filter(Boolean);
   const allowedEmails = new Set([...DEFAULT_ADMIN_EMAILS, ...configuredAdmins]);
 
-  return Boolean(user.email && allowedEmails.has(user.email.toLowerCase()));
+  return allowedEmails.has(user.email.toLowerCase());
 }
