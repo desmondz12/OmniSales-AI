@@ -48,7 +48,12 @@ export function SocialAuthButtons({
       });
 
       if (error) {
-        onError?.(error.message);
+        const msg = error.message.includes("provider is not enabled")
+          ? `${
+              provider === "google" ? "Google" : "Apple"
+            } Sign-In n'est pas encore activé dans Supabase (Authentication → Sign In / Providers).`
+          : error.message;
+        onError?.(msg);
         setLoadingProvider(null);
       }
     } catch {

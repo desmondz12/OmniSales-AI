@@ -29,9 +29,12 @@ import { APP_NAME, ROUTES } from "@/lib/constants";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirectTo") || "/dashboard";
+  const rawRedirectTo = searchParams.get("redirectTo");
+  const urlError = searchParams.get("error");
+  const urlErrorDesc = searchParams.get("error_description");
   const posthog = usePostHog();
 
+  const [redirectTo, setRedirectTo] = React.useState(rawRedirectTo || "/dashboard");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [showPassword, setShowPassword] = React.useState(false);
@@ -40,6 +43,24 @@ function LoginForm() {
   const [isLoading, setIsLoading] = React.useState(false);
   const [isDemoLoading, setIsDemoLoading] = React.useState<"owner" | "admin" | null>(null);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (!rawRedirectTo && typeof window !== "undefined") {
+      const host = window.location.hostname.toLowerCase();
+      if (host === "admin.kairozi.com" || host === "dashboard.kairozi.com") {
+        setRedirectTo("/");
+      }
+    }
+  }, [rawRedirectTo]);
+
+  React.useEffect(() => {
+    if (urlError) {
+      setErrorMessage(
+        urlErrorDesc ||
+          "La connexion a échoué. Vérifiez la configuration du fournisseur OAuth."
+      );
+    }
+  }, [urlError, urlErrorDesc]);
   const [fieldErrors, setFieldErrors] = React.useState<{
     email?: string;
     password?: string;
