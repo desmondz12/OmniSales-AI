@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database";
 import { isSuperAdminUser } from "@/lib/constants/app";
 
-const SYSTEM_PASSTHROUGH_PREFIXES = ["/api/", "/auth/", "/pay/"];
+const SYSTEM_PASSTHROUGH_PREFIXES = ["/api/", "/auth/", "/pay/", "/privacy"];
 
 function isPassthroughPath(pathname: string): boolean {
   return SYSTEM_PASSTHROUGH_PREFIXES.some((prefix) =>
