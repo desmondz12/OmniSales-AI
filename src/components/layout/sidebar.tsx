@@ -17,7 +17,7 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { APP_NAME } from "@/lib/constants";
+import { KairoziLogo } from "@/components/shared/kairozi-logo";
 
 interface NavItem {
   title: string;
@@ -98,12 +98,9 @@ export function Sidebar({ tenantName, role, className }: SidebarProps) {
       <div className="flex h-16 items-center border-b border-slate-200/80 px-4">
         <Link
           href="/dashboard"
-          className="flex items-center space-x-2.5 tracking-tight text-slate-900"
+          className="flex items-center tracking-tight text-[#0F172A] hover:opacity-90 transition-opacity"
         >
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0071E3] text-white shadow-xs">
-            <Bot className="h-4 w-4" />
-          </div>
-          <span className="text-sm font-semibold tracking-tight text-slate-900">{APP_NAME}</span>
+          <KairoziLogo variant="full" size="md" />
         </Link>
       </div>
 

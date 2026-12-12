@@ -5,7 +5,9 @@
 
 export const APP_NAME = "Kairozi";
 export const APP_DESCRIPTION =
-  "AI-powered sales, CRM and collections platform";
+  "Transformez vos conversations en recettes encaissées";
+export const APP_TAGLINE_EN =
+  "Turn your conversations into collected revenue";
 export const APP_VERSION = "0.1.0";
 export const DEFAULT_WORKSPACE_ID = "f7d05015-fecc-4602-816c-ad5bf96e144f";
 

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Bot,
   Headphones,
   MessageSquare,
   ShieldCheck,
 } from "lucide-react";
-import { APP_NAME } from "@/lib/constants";
+import { KairoziLogo } from "@/components/shared/kairozi-logo";
 import { buttonVariants } from "@/components/ui/button";
 
 export default function HomePage() {
@@ -15,14 +14,9 @@ export default function HomePage() {
       {/* Navigation Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0071E3] font-bold text-white shadow-xs">
-              <Bot className="h-4.5 w-4.5" />
-            </div>
-            <span className="text-base font-semibold tracking-tight text-slate-900">
-              {APP_NAME}
-            </span>
-          </div>
+          <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
+            <KairoziLogo variant="full" size="md" />
+          </Link>
 
           <div className="flex items-center space-x-2.5">
             <Link

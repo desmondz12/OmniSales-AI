@@ -11,11 +11,11 @@ import {
   LayoutDashboard,
   LucideIcon,
   Radio,
-  Shield,
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { APP_NAME } from "@/lib/constants";
+import { KairoziLogo } from "@/components/shared/kairozi-logo";
 
 interface AdminNavItem {
   title: string;
@@ -72,22 +72,22 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
       )}
     >
       {/* Brand Header */}
-      <div className="flex h-16 items-center justify-between border-b border-slate-100 px-6">
+      <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5">
         <Link
           href="/admin"
-          className="flex items-center space-x-2.5 font-bold tracking-tight text-slate-900 hover:opacity-90 transition-opacity"
+          className="flex items-center space-x-2.5 font-bold tracking-tight text-[#0F172A] hover:opacity-90 transition-opacity"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-slate-900 to-blue-900 font-black text-white shadow-sm shadow-slate-900/25">
-            <Shield className="h-4 w-4 text-blue-400" />
-          </div>
+          <KairoziLogo variant="icon" size="md" />
           <div className="flex flex-col">
-            <span className="text-base tracking-tight leading-tight">{APP_NAME}</span>
+            <span className="font-display text-base font-bold tracking-tight leading-tight text-[#0F172A]">
+              {APP_NAME}
+            </span>
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Super Admin
             </span>
           </div>
         </Link>
-        <span className="rounded-full bg-slate-900 px-2 py-0.5 text-[9px] font-bold text-white uppercase tracking-wider">
+        <span className="rounded-full bg-[#0F172A] px-2 py-0.5 text-[9px] font-bold text-white uppercase tracking-wider">
           Owner
         </span>
       </div>

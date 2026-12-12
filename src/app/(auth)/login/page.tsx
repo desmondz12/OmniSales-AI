@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  Bot,
   Eye,
   EyeOff,
   Lock,
@@ -13,6 +12,7 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { usePostHog } from "posthog-js/react";
 import { SocialAuthButtons } from "@/components/auth/social-auth-buttons";
+import { KairoziLogo } from "@/components/shared/kairozi-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -289,14 +289,14 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0071E3] text-white shadow-md shadow-[#0071E3]/20 mb-2">
-            <Bot className="h-6 w-6" />
+          <div className="mb-2 flex justify-center">
+            <KairoziLogo variant="icon" size="lg" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-900">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F172A]">
             {APP_NAME}
           </h1>
-          <p className="text-xs text-slate-400 max-w-xs mx-auto font-normal">
-            Plateforme commerciale IA omnicanale & recouvrement de créances
+          <p className="text-xs text-slate-500 max-w-xs mx-auto font-normal">
+            Transformez vos conversations en recettes encaissées
           </p>
         </div>
 

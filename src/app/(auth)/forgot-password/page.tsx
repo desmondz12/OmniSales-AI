@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, Bot, CheckCircle2, Mail } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Mail } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { KairoziLogo } from "@/components/shared/kairozi-logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -73,10 +74,10 @@ export default function ForgotPasswordPage() {
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-12 text-slate-900 selection:bg-[#0071E3]/15 selection:text-[#0071E3]">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center space-y-2">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0071E3] text-white shadow-md shadow-[#0071E3]/20 mb-2">
-              <Bot className="h-6 w-6" />
+            <div className="mb-2 flex justify-center">
+              <KairoziLogo variant="icon" size="lg" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-900">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F172A]">
               {APP_NAME}
             </h2>
           </div>
@@ -110,13 +111,13 @@ export default function ForgotPasswordPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-12 text-slate-900 selection:bg-[#0071E3]/15 selection:text-[#0071E3]">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0071E3] text-white shadow-md shadow-[#0071E3]/20 mb-2">
-            <Bot className="h-6 w-6" />
+          <div className="mb-2 flex justify-center">
+            <KairoziLogo variant="icon" size="lg" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-900">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F172A]">
             {APP_NAME}
           </h1>
-          <p className="text-xs text-slate-400 font-normal">
+          <p className="text-xs text-slate-500 font-normal">
             Récupération de compte Kairozi
           </p>
         </div>

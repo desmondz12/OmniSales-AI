@@ -12,6 +12,7 @@ import {
   Check,
   ExternalLink,
 } from "lucide-react";
+import { KairoziLogo } from "@/components/shared/kairozi-logo";
 
 export default function CheckoutPage() {
   const params = useParams();
@@ -56,6 +57,9 @@ export default function CheckoutPage() {
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
         {/* Top Header */}
         <div className="border-b border-slate-100 p-6 text-center">
+          <div className="mb-3 flex justify-center">
+            <KairoziLogo variant="full" size="sm" />
+          </div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 mb-3">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Paiement Sécurisé Kairozi</span>

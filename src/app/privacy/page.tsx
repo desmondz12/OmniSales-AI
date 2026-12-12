@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, Bot } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { APP_NAME } from "@/lib/constants";
+import { KairoziLogo } from "@/components/shared/kairozi-logo";
 
 export const metadata: Metadata = {
   title: `Privacy Policy — ${APP_NAME}`,
@@ -17,13 +18,8 @@ export default function PrivacyPolicyPage() {
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center space-x-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0071E3] font-bold text-white shadow-xs">
-              <Bot className="h-4.5 w-4.5" />
-            </div>
-            <span className="text-base font-semibold tracking-tight text-slate-900">
-              {APP_NAME}
-            </span>
+          <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
+            <KairoziLogo variant="full" size="md" />
           </Link>
 
           <Link
