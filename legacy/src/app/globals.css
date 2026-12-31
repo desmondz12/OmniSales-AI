@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Kairozi — Master Brand & Design System
+ * Brand Guidelines:
+ * - Primary: #0071E3 | Secondary: #0F172A | Background: #F8FAFC | Surface: #FFFFFF | Accent: #10B981
+ * - Typography: Plus Jakarta Sans (Display/Headings) & Inter (Body/UI)
+ */
+
+:root {
+  --background: 210 40% 98%;      /* #F8FAFC Brand Background */
+  --foreground: 222 47% 11%;      /* #0F172A Brand Secondary / Ink */
+  --card: 0 0% 100%;              /* #FFFFFF Brand Surface */
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 210 100% 45%;        /* #0071E3 Brand Primary */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 222 47% 11%;       /* #0F172A Brand Secondary */
+  --secondary-foreground: 0 0% 100%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%; /* #64748B Secondary Text */
+  --accent: 160 84% 39%;          /* #10B981 Brand Emerald-Teal Accent */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;    /* #E2E8F0 Soft Divider */
+  --input: 214.3 31.8% 91.4%;
+  --ring: 210 100% 45%;           /* #0071E3 Focus Ring */
+  --radius: 0.875rem;             /* 14px Continuous Squircle */
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Plus Jakarta Sans Display & Heading optical sizing */
+h1, h2, .apple-display, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+h3, h4, .apple-heading {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.apple-caption {
+  letter-spacing: 0.01em;
+}
+
+/* Tactile Response — Kill Latency */
+.apple-press {
+  transition: transform 120ms cubic-bezier(0.25, 1, 0.5, 1), background-color 150ms ease;
+}
+.apple-press:active {
+  transform: scale(0.97);
+}
+
+/* Apple Translucent Glass Materials */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.apple-glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.apple-glass-card:hover {
+  border-color: rgba(203, 213, 225, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Apple Refined Smooth Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+  transition: background 150ms ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Reduced Motion Graceful Degradation */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .apple-press:active {
+    transform: none !important;
+  }
+}

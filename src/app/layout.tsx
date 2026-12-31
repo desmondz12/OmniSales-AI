@@ -3,9 +3,9 @@ import "./globals.css";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 
 export const metadata: Metadata = {
-  title: "Kairozi — Transformez vos conversations en recettes encaissées",
+  title: "Kairozi — Meet Dan & Your Social Media AI Crew",
   description:
-    "Transformez vos conversations en recettes encaissées. Plateforme IA de vente, CRM et recouvrement omnicanal (WhatsApp, Instagram, Messenger, TikTok, Telegram) pour le Cameroun et l'Afrique Centrale.",
+    "Six dedicated AI agents for WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn—led by Dan, who checks on your crew and delivers your daily Morning Brief.",
   icons: {
     icon: [
       { url: "/brand/kairozi-icon.png", type: "image/png" },
@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -36,7 +36,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased"
+        className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#0071E3]/20 selection:text-[#0071E3]"
         suppressHydrationWarning
       >
         <PostHogProvider>{children}</PostHogProvider>
