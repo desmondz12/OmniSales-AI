@@ -784,47 +784,58 @@ export default function HomePage() {
       <TestimonialsSection />
 
       {/* ════════════════════════════════════════════════════════════════
-          12. FINAL CTA BANNER
+          12. FINAL CTA BANNER — Centered Luminous Stage + Transparent Crew
          ════════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#0F172A] py-24 sm:py-32 text-white">
-        <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
-          <div className="rounded-[32px] border border-[#0071E3]/40 bg-gradient-to-br from-[#162033] via-[#0F172A] to-[#0B1F3A] p-8 sm:p-14">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
-              <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 px-3 py-1 text-xs font-semibold text-[#10B981]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Go live in under 10 minutes</span>
-                </div>
-                <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">
-                  Hand off your social media today. Wake up to your first Morning Brief tomorrow.
-                </h2>
-                <p className="text-base text-slate-300 leading-relaxed">
-                  Let Watti, Isla, Fabi, Tikka, Xander, and Lynn keep your online presence active 24/7 while Dan gives you a crisp 2-minute update every morning.
-                </p>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <a
-                    href={DASHBOARD_URL}
-                    className="btn-shine inline-flex h-12 items-center justify-center rounded-full bg-[#0071E3] px-8 text-sm font-semibold text-white shadow-lg hover:bg-[#0062C4] transition-colors"
-                  >
-                    Put Your Team to Work
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
-                    <ShieldCheck className="h-4 w-4 text-[#10B981]" />
-                    14-day money-back guarantee
-                  </span>
-                </div>
+      <section className="bg-[#0F172A] py-20 sm:py-28 text-white">
+        <div className="mx-auto max-w-[1060px] px-4 sm:px-8">
+          <div className="relative overflow-hidden rounded-[32px] sm:rounded-[40px] border border-white/10 bg-gradient-to-b from-[#162542] via-[#101C33] to-[#0B1324] px-6 pt-12 pb-8 sm:px-14 sm:pt-16 sm:pb-10 shadow-[0_32px_100px_rgba(0,0,0,0.45)]">
+            {/* Ambient Kairozi Brand Spotlights */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 left-1/2 h-[280px] w-[480px] -translate-x-1/2 rounded-full bg-[#0071E3]/25 blur-[110px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 left-1/2 h-[220px] w-[620px] -translate-x-1/2 rounded-full bg-[#10B981]/12 blur-[100px]"
+            />
+
+            {/* Centered Copy & CTA */}
+            <div className="relative z-10 mx-auto max-w-2xl text-center">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1 text-xs font-semibold text-[#10B981]">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Go live in under 10 minutes</span>
               </div>
 
-              <div className="lg:col-span-6">
-                <div className="rounded-3xl bg-white p-4 shadow-2xl">
-                  <img
-                    src="/agents/crew-group.png"
-                    alt="Your Kairozi Crew"
-                    className="w-full h-auto rounded-2xl object-contain"
-                  />
-                </div>
+              <h2 className="mt-5 font-display text-[30px] leading-[1.12] sm:text-5xl font-semibold tracking-tight text-white">
+                Hand off your social media today. Wake up to Dan&apos;s brief tomorrow.
+              </h2>
+
+              <p className="mt-4 mx-auto max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
+                Watti, Isla, Fabi, Tikka, Xander, and Lynn keep your six channels active 24/7 while Dan gives you one crisp 2-minute summary every morning.
+              </p>
+
+              <div className="mt-7 flex flex-col items-center gap-3">
+                <a
+                  href={DASHBOARD_URL}
+                  className="btn-shine inline-flex h-[52px] w-full sm:w-auto items-center justify-center rounded-full bg-[#0071E3] px-9 text-sm font-semibold text-white shadow-[0_14px_36px_rgba(0,113,227,0.45)] transition-all hover:bg-[#0062C4] hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  Put Your Team to Work
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </a>
+                <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
+                  <ShieldCheck className="h-4 w-4 text-[#10B981]" />
+                  <span>14-day money-back guarantee · Cancel anytime</span>
+                </span>
               </div>
+            </div>
+
+            {/* Full-Width Transparent 7-Agent Lineup (Zero white box) */}
+            <div className="relative z-10 mx-auto mt-10 sm:mt-12 max-w-[820px]">
+              <img
+                src="/agents/crew-group-transparent.png"
+                alt="Your Kairozi Crew: Isla, Watti, Lynn, Dan, Xander, Tikka, and Fabi"
+                className="w-full h-auto object-contain select-none drop-shadow-[0_24px_44px_rgba(0,0,0,0.65)]"
+              />
             </div>
           </div>
         </div>
