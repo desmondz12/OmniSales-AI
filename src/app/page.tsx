@@ -646,15 +646,15 @@ export default function HomePage() {
           </div>
 
           <div className="overflow-x-auto pb-4">
-            <div className="min-w-[720px]">
-              <div className="grid grid-cols-6 items-end gap-2 px-4 pb-3 text-center text-xs font-semibold text-slate-400">
-                <div className="text-left">What You Get</div>
-                <div className="relative rounded-t-2xl bg-[#0071E3] pt-5 pb-3 text-white shadow-lg">
-                  <div className="mx-auto -mt-12 mb-2 h-14 w-14 overflow-hidden rounded-2xl border-2 border-white bg-[#FEF3C7] shadow-md">
+            <div className="min-w-[720px] pt-12">
+              <div className="grid grid-cols-6 items-end gap-2 px-4 text-center text-xs font-semibold text-slate-400">
+                <div className="text-left pb-3">What You Get</div>
+                <div className="relative rounded-t-2xl bg-[#0071E3] pt-4 pb-3.5 text-white shadow-lg">
+                  <div className="mx-auto -mt-12 mb-2.5 h-16 w-16 overflow-hidden rounded-2xl border-2 border-white bg-[#FEF3C7] shadow-lg">
                     <img
                       src="/agents/dan.png"
                       alt="Dan"
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full object-cover object-[center_22%] scale-125"
                     />
                   </div>
                   <span className="font-display text-sm font-bold">Kairozi</span>
