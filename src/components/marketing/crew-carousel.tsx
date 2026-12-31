@@ -30,15 +30,15 @@ export function CrewCarousel() {
     return () => window.clearInterval(timer);
   }, [isPaused, activeIndex, total]);
 
-  const prevIdx = (activeIndex - 1 + total) % total;
-  const nextIdx = (activeIndex + 1) % total;
+  const getSignedOffset = (idx: number) => {
+    let diff = (idx - activeIndex + total) % total;
+    if (diff > Math.floor(total / 2)) {
+      diff -= total;
+    }
+    return diff;
+  };
 
   const active = KAIROZI_CREW[activeIndex];
-  const visible = [
-    { agent: KAIROZI_CREW[prevIdx], position: "prev" as const, index: prevIdx },
-    { agent: active, position: "active" as const, index: activeIndex },
-    { agent: KAIROZI_CREW[nextIdx], position: "next" as const, index: nextIdx },
-  ];
 
   return (
     <section id="crew" className="bg-[#0F172A] py-24 sm:py-32 text-white overflow-hidden">
@@ -70,14 +70,14 @@ export function CrewCarousel() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer border",
+                  "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 cursor-pointer border",
                   isSelected
                     ? "bg-[#0071E3] text-white border-[#0071E3] shadow-lg shadow-[#0071E3]/30"
                     : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white"
                 )}
               >
                 <span
-                  className="h-2 w-2 rounded-full"
+                  className="h-2 w-2 rounded-full transition-colors duration-300"
                   style={{ backgroundColor: isSelected ? "#FFFFFF" : agent.accentColor }}
                 />
                 <span>{agent.name}</span>
@@ -89,13 +89,13 @@ export function CrewCarousel() {
           })}
         </div>
 
-        {/* 3-Card Interactive Showcase */}
+        {/* Smooth Continuous 3D Sliding Showcase */}
         <div className="relative mt-12">
           <button
             type="button"
             onClick={prev}
             aria-label="Previous agent"
-            className="absolute left-0 sm:left-2 top-[42%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0F172A]/85 text-white backdrop-blur-md transition-all hover:bg-[#0071E3] hover:border-[#0071E3] cursor-pointer"
+            className="absolute left-0 sm:left-2 top-[42%] z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0F172A]/85 text-white backdrop-blur-md transition-all hover:bg-[#0071E3] hover:border-[#0071E3] cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -103,30 +103,56 @@ export function CrewCarousel() {
             type="button"
             onClick={next}
             aria-label="Next agent"
-            className="absolute right-0 sm:right-2 top-[42%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0F172A]/85 text-white backdrop-blur-md transition-all hover:bg-[#0071E3] hover:border-[#0071E3] cursor-pointer"
+            className="absolute right-0 sm:right-2 top-[42%] z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0F172A]/85 text-white backdrop-blur-md transition-all hover:bg-[#0071E3] hover:border-[#0071E3] cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-6 px-6 sm:px-14">
-            {visible.map(({ agent, position, index }) => {
-              const isActive = position === "active";
+          <div className="relative mx-auto h-[390px] sm:h-[440px] w-full max-w-[940px]">
+            {KAIROZI_CREW.map((agent, idx) => {
+              const offset = getSignedOffset(idx);
+              const absOffset = Math.abs(offset);
+              const isActive = offset === 0;
+              const isSide = absOffset === 1;
+
+              const translateX =
+                offset === 0
+                  ? "0%"
+                  : offset === -1
+                    ? "-108%"
+                    : offset === 1
+                      ? "108%"
+                      : offset < 0
+                        ? "-185%"
+                        : "185%";
+
+              const scale = isActive ? 1 : isSide ? 0.86 : 0.74;
+              const opacity = isActive ? 1 : isSide ? 0.45 : 0;
+
               return (
                 <div
-                  key={`${agent.slug}-${position}`}
-                  onClick={() => !isActive && setActiveIndex(index)}
+                  key={agent.slug}
+                  onClick={() => !isActive && isSide && setActiveIndex(idx)}
+                  style={{
+                    transform: `translate3d(${translateX}, 0, 0) scale(${scale})`,
+                    opacity,
+                    zIndex: isActive ? 30 : isSide ? 20 : 10,
+                    transition:
+                      absOffset <= 2
+                        ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease"
+                        : "none",
+                  }}
                   className={cn(
-                    "transition-all duration-300",
-                    isActive
-                      ? "scale-100 opacity-100 z-10"
-                      : "hidden md:block scale-[0.9] opacity-45 hover:opacity-75 cursor-pointer"
+                    "absolute left-1/2 top-0 -ml-[135px] sm:-ml-[155px] w-[270px] sm:w-[310px] will-change-transform",
+                    isSide && "hidden md:block cursor-pointer hover:!opacity-75",
+                    !isActive && !isSide && "pointer-events-none"
                   )}
                 >
                   <div
                     className={cn(
-                      "group relative overflow-hidden rounded-[24px] border bg-[#162033] transition-all",
+                      "group relative overflow-hidden rounded-[24px] border bg-[#162033] transition-shadow duration-500",
                       isActive
-                        ? "border-[#0071E3]/60 shadow-[0_30px_90px_rgba(0,113,227,0.3)]"
+                        ? "border-[#0071E3]/60 shadow-[0_30px_90px_rgba(0,113,227,0.32)]"
                         : "border-white/10"
                     )}
                   >
@@ -134,7 +160,7 @@ export function CrewCarousel() {
                       <img
                         src={agent.image}
                         alt={`${agent.name}, ${agent.role}`}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     </div>
                   </div>
@@ -143,8 +169,11 @@ export function CrewCarousel() {
             })}
           </div>
 
-          {/* Active Agent Bio */}
-          <div className="mx-auto mt-10 max-w-xl text-center">
+          {/* Active Agent Bio with smooth fade-up sync */}
+          <div
+            key={active.slug}
+            className="mx-auto mt-8 max-w-xl text-center animate-fade-up"
+          >
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">
               <span
                 className="h-2 w-2 rounded-full"
