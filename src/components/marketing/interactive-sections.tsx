@@ -161,86 +161,180 @@ const STEPS = [
 
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = React.useState(0);
+  const [stepProgress, setStepProgress] = React.useState(0);
+  const trackRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    let rafId = 0;
+
+    const updateOnScroll = () => {
+      rafId = 0;
+      const track = trackRef.current;
+      if (!track || window.innerWidth < 1024) return;
+
+      const rect = track.getBoundingClientRect();
+      const scrollable = track.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const scaled = progress * STEPS.length;
+      const nextStep = Math.min(STEPS.length - 1, Math.floor(scaled));
+      const localProgress =
+        nextStep === STEPS.length - 1 && progress >= 1
+          ? 1
+          : Math.min(1, Math.max(0, scaled - nextStep));
+
+      setActiveStep((prev) => (prev === nextStep ? prev : nextStep));
+      setStepProgress(localProgress);
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    updateOnScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const handleSelectStep = (idx: number) => {
+    setActiveStep(idx);
+    const track = trackRef.current;
+    if (!track || window.innerWidth < 1024) return;
+
+    const trackTop = track.getBoundingClientRect().top + window.scrollY;
+    const scrollable = track.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return;
+
+    const targetRatio = (idx + 0.15) / STEPS.length;
+    window.scrollTo({
+      top: trackTop + scrollable * Math.min(0.98, targetRatio),
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <section id="how-it-works" className="bg-[#0F172A] py-24 sm:py-32 text-white border-t border-white/10">
-      <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
-            Go live in 10 minutes. Approve only what you want.
-          </h2>
-          <p className="mt-4 text-base text-slate-300">
-            No prompt engineering and no bloated dashboards. Connect your accounts and let Dan onboard your team.
-          </p>
-        </div>
+    <section
+      id="how-it-works"
+      className="relative bg-[#0F172A] text-white border-t border-white/10"
+    >
+      <div className="mx-auto max-w-2xl px-5 sm:px-8 pt-24 sm:pt-28 pb-6 lg:pb-0 text-center">
+        <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
+          Go live in 10 minutes. Approve only what you want.
+        </h2>
+        <p className="mt-4 text-base text-slate-300">
+          No prompt engineering and no bloated dashboards. Connect your accounts and let Dan onboard your team.
+        </p>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative flex h-[460px] sm:h-[520px] w-full max-w-[330px] items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 m-auto h-[320px] w-[240px] rounded-full bg-[#0071E3]/25 blur-[90px]"
-              />
-              {STEPS.map((step, idx) => {
-                const isActive = idx === activeStep;
-                return (
-                  <img
-                    key={step.num}
-                    src={step.mockupImage}
-                    alt={step.mockupAlt}
-                    className={cn(
-                      "absolute inset-0 m-auto h-full w-auto max-w-full object-contain select-none drop-shadow-[0_28px_50px_rgba(0,0,0,0.55)] transition-all duration-500 ease-out",
-                      isActive
-                        ? "opacity-100 scale-100 translate-y-0 z-10"
-                        : "opacity-0 scale-95 translate-y-2 pointer-events-none z-0"
-                    )}
+      {/* Scroll runway on desktop for smooth sticky step transitions */}
+      <div ref={trackRef} className="relative lg:h-[300vh]">
+        <div className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-12 lg:py-16">
+          <div className="mx-auto w-full max-w-[1220px] px-5 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-16">
+              {/* Left: Large floating 3D iPhone stage */}
+              <div className="lg:col-span-6 flex justify-center">
+                <div className="relative flex h-[500px] sm:h-[600px] lg:h-[min(78vh,740px)] w-full items-center justify-center">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 m-auto h-[420px] w-[320px] rounded-full bg-[#0071E3]/22 blur-[110px]"
                   />
-                );
-              })}
-            </div>
-          </div>
+                  {STEPS.map((step, idx) => {
+                    const isActive = idx === activeStep;
+                    const isPast = idx < activeStep;
+                    return (
+                      <img
+                        key={step.num}
+                        src={step.mockupImage}
+                        alt={step.mockupAlt}
+                        className={cn(
+                          "absolute inset-0 m-auto h-full w-auto max-w-full object-contain select-none drop-shadow-[0_36px_70px_rgba(0,0,0,0.6)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+                          isActive
+                            ? "opacity-100 scale-100 translate-y-0 z-10"
+                            : isPast
+                              ? "opacity-0 scale-[0.96] -translate-y-8 pointer-events-none z-0"
+                              : "opacity-0 scale-[0.96] translate-y-8 pointer-events-none z-0"
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
 
-          <div className="lg:col-span-7 divide-y divide-white/10">
-            {STEPS.map((step, idx) => {
-              const isActive = idx === activeStep;
-              return (
-                <button
-                  key={step.num}
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  className={cn(
-                    "w-full text-left py-6 transition-opacity cursor-pointer",
-                    isActive ? "opacity-100" : "opacity-55 hover:opacity-85"
-                  )}
-                >
-                  <div className="flex items-center gap-4">
-                    <span
-                      className={cn(
-                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors",
-                        isActive
-                          ? "bg-[#0071E3] text-white"
-                          : "bg-white/10 text-slate-300"
+              {/* Right: Clean Sintra-style numbered steps with smooth expand & scroll bar */}
+              <div className="lg:col-span-6 divide-y divide-white/15">
+                {STEPS.map((step, idx) => {
+                  const isActive = idx === activeStep;
+                  return (
+                    <div key={step.num} className="relative">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectStep(idx)}
+                        className={cn(
+                          "w-full text-left py-7 transition-opacity duration-500 cursor-pointer",
+                          isActive ? "opacity-100" : "opacity-45 hover:opacity-80"
+                        )}
+                      >
+                        <div className="flex items-baseline gap-5">
+                          <span
+                            className={cn(
+                              "w-6 shrink-0 font-display text-lg sm:text-xl font-semibold tabular-nums transition-colors duration-300",
+                              isActive ? "text-[#0071E3]" : "text-slate-400"
+                            )}
+                          >
+                            {step.num}
+                          </span>
+                          <div className="flex-1 min-w-0">
+                            <h3
+                              className={cn(
+                                "font-display font-semibold tracking-tight transition-all duration-500",
+                                isActive
+                                  ? "text-2xl sm:text-[28px] text-white"
+                                  : "text-lg sm:text-xl text-slate-200"
+                              )}
+                            >
+                              {step.title}
+                            </h3>
+                            <div
+                              className={cn(
+                                "grid transition-[grid-template-rows,opacity,margin] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                isActive
+                                  ? "mt-3 grid-rows-[1fr] opacity-100"
+                                  : "mt-0 grid-rows-[0fr] opacity-0"
+                              )}
+                            >
+                              <div className="overflow-hidden">
+                                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-lg">
+                                  {step.body}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+
+                      {/* Subtle scroll progress bar along active step divider */}
+                      {isActive && (
+                        <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-[2px] bg-white/10 overflow-hidden">
+                          <div
+                            className="h-full bg-[#0071E3] transition-[width] duration-150 ease-out"
+                            style={{ width: `${Math.max(8, Math.round(stepProgress * 100))}%` }}
+                          />
+                        </div>
                       )}
-                    >
-                      {step.num}
-                    </span>
-                    <h3
-                      className={cn(
-                        "font-display font-semibold transition-all",
-                        isActive ? "text-xl sm:text-2xl text-white" : "text-lg text-slate-200"
-                      )}
-                    >
-                      {step.title}
-                    </h3>
-                  </div>
-                  {isActive && (
-                    <p className="mt-3 pl-[52px] text-sm sm:text-base text-slate-300 leading-relaxed">
-                      {step.body}
-                    </p>
-                  )}
-                </button>
-              );
-            })}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>
