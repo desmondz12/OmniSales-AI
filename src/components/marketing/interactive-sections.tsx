@@ -19,7 +19,7 @@ const BEFORE_TASKS = [
   "You went silent on Instagram for 5 days during a busy week and your reach dropped.",
   "Comments on your boosted Facebook post are piling up with zero replies.",
   "Staring at a blank content calendar at 9 PM after a 12-hour day.",
-  "Paying $2,000+ a month to an agency that still misses your real voice.",
+  "Paying 1,000,000+ XAF a month to an agency that still misses your real voice.",
 ];
 
 const AFTER_TASKS = [
@@ -348,10 +348,11 @@ const PLANS = [
     id: "monthly",
     name: "Monthly",
     subtitle: "Flexible month-to-month plan",
-    oldPrice: "$79",
-    price: "$39",
+    oldPrice: "48,000 XAF",
+    price: "24,000",
+    currency: "XAF",
     period: "/mo",
-    total: "Billed $39 monthly",
+    total: "Billed 24,000 XAF monthly",
     badge: "Save 50%",
     popular: false,
   },
@@ -359,10 +360,11 @@ const PLANS = [
     id: "yearly",
     name: "Yearly",
     subtitle: "All 6 specialists + Dan's Morning Brief",
-    oldPrice: "$79",
-    price: "$19",
+    oldPrice: "48,000 XAF",
+    price: "12,000",
+    currency: "XAF",
     period: "/mo",
-    total: "Billed $228 yearly",
+    total: "Billed 144,000 XAF yearly",
     badge: "Save 75%",
     popular: true,
   },
@@ -370,10 +372,11 @@ const PLANS = [
     id: "quarterly",
     name: "Quarterly",
     subtitle: "Great for a 90-day growth push",
-    oldPrice: "$79",
-    price: "$29",
+    oldPrice: "48,000 XAF",
+    price: "18,000",
+    currency: "XAF",
     period: "/mo",
-    total: "Billed $87 every 3 months",
+    total: "Billed 54,000 XAF every 3 months",
     badge: "Save 63%",
     popular: false,
   },
@@ -433,14 +436,19 @@ export function PricingSection() {
                   </div>
                   <p className="mt-1 text-xs text-slate-300">{plan.subtitle}</p>
 
-                  <div className="mt-6 flex items-baseline gap-2">
-                    <span className="text-sm text-slate-400 line-through">
+                  <div className="mt-6">
+                    <span className="block text-xs text-slate-400 line-through">
                       {plan.oldPrice}
                     </span>
-                    <span className="font-display text-4xl font-bold text-white">
-                      {plan.price}
-                    </span>
-                    <span className="text-sm text-slate-300">{plan.period}</span>
+                    <div className="mt-1 flex items-baseline gap-1.5 whitespace-nowrap">
+                      <span className="font-display text-3xl sm:text-[34px] font-bold text-white">
+                        {plan.price}
+                      </span>
+                      <span className="text-sm font-semibold text-slate-200">
+                        {plan.currency}
+                      </span>
+                      <span className="text-sm text-slate-400">{plan.period}</span>
+                    </div>
                   </div>
                   <p className="mt-1.5 text-xs text-slate-400">{plan.total}</p>
                 </div>

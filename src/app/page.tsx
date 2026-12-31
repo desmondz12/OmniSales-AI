@@ -573,7 +573,7 @@ export default function HomePage() {
               Why business owners switch from agencies and generic AI to Kairozi.
             </h2>
             <p className="mt-4 text-base text-slate-300">
-              Consistent reach, fast buyer replies, and full clarity on what works, without a $3,000 monthly retainer.
+              Consistent reach, fast buyer replies, and full clarity on what works, without a 1,500,000 XAF monthly agency retainer.
             </p>
           </div>
 
