@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 export function CrewCarousel() {
   const [activeIndex, setActiveIndex] = React.useState(0);
-  const [isPaused, setIsPaused] = React.useState(false);
   const touchStartX = React.useRef<number | null>(null);
   const total = KAIROZI_CREW.length;
 
@@ -16,7 +15,6 @@ export function CrewCarousel() {
   const next = () => setActiveIndex((i) => (i + 1) % total);
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setIsPaused(true);
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
@@ -29,24 +27,7 @@ export function CrewCarousel() {
       else if (delta < -40) prev();
     }
     touchStartX.current = null;
-    setIsPaused(false);
   };
-
-  React.useEffect(() => {
-    if (isPaused) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((i) => (i + 1) % total);
-    }, 4500);
-
-    return () => window.clearInterval(timer);
-  }, [isPaused, activeIndex, total]);
 
   const getSignedOffset = (idx: number) => {
     let diff = (idx - activeIndex + total) % total;
@@ -60,11 +41,7 @@ export function CrewCarousel() {
 
   return (
     <section id="crew" className="bg-[#0F172A] py-24 sm:py-32 text-white overflow-hidden">
-      <div
-        className="mx-auto max-w-[1100px] px-5 sm:px-8"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
+      <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-white/85 mb-5">
             <Sparkles className="h-3.5 w-3.5 text-[#10B981]" />
