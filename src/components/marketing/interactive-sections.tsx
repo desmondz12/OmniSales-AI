@@ -127,69 +127,40 @@ export function ProblemSolutionSection() {
   );
 }
 
-/* ── 2. Interactive 4-Step Setup with Live Phone Mockup ── */
+/* ── 2. Interactive 4-Step Setup with 3D Phone Mockups ── */
 const STEPS = [
   {
     num: "1",
     title: "Tell Dan about your business once",
     body: "Share your products, prices, and how you talk to customers. Dan shares that memory with all six specialists so you never repeat yourself.",
-    screenBadge: "Step 1 · Your Brand",
-    screenTitle: "Your Business Memory",
-    screenItems: [
-      "Your real tone and phrasing saved",
-      "Products, prices, and FAQs loaded",
-      "Shared automatically with all 6 agents",
-    ],
-    agentImage: "/agents/dan.png",
-    agentLabel: "Dan syncing your brand...",
+    mockupImage: "/mockups/step-1-brand.png",
+    mockupAlt: "Step 1: Your Business Memory synced by Dan on mobile",
   },
   {
     num: "2",
     title: "Connect your 6 accounts in one click",
     body: "Sign in to WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn with official login buttons. Zero technical setup or coding required.",
-    screenBadge: "Step 2 · Connect",
-    screenTitle: "All 6 Channels Connected",
-    screenItems: [
-      "WhatsApp Business: Watti active",
-      "Instagram & Facebook: Isla & Fabi active",
-      "TikTok, X & LinkedIn: Tikka, Xan & Lynn active",
-    ],
-    agentImage: "/agents/isla.png",
-    agentLabel: "Isla connected to Instagram",
+    mockupImage: "/mockups/step-2-connect.png",
+    mockupAlt: "Step 2: All 6 social media channels connected on mobile",
   },
   {
     num: "3",
     title: "Approve only what you want",
     body: "Let Watti answer common WhatsApp questions 24/7 while keeping your LinkedIn posts or X replies in one-tap approval mode. You stay in control.",
-    screenBadge: "Step 3 · Your Rules",
-    screenTitle: "Autopilot & Approvals",
-    screenItems: [
-      "WhatsApp FAQs: Instant auto-reply",
-      "Posts & carousels: 1-tap approval",
-      "VIP buyer inquiry: Instant alert to you",
-    ],
-    agentImage: "/agents/watti.png",
-    agentLabel: "Watti following your rules",
+    mockupImage: "/mockups/step-3-rules.png",
+    mockupAlt: "Step 3: Autopilot and one-tap approval rules on mobile",
   },
   {
     num: "4",
     title: "Wake up to Dan's 7 AM Morning Brief",
     body: "Stop opening six different apps to check what happened. Dan sends one 2-minute summary every morning showing leads, replies, and posts ready for you.",
-    screenBadge: "Step 4 · 7:00 AM Brief",
-    screenTitle: "Good Morning! Your Brief",
-    screenItems: [
-      "4 WhatsApp orders closed overnight (Watti)",
-      "2.4K saves on your IG carousel (Isla)",
-      "2 B2B calls booked on LinkedIn (Lynn)",
-    ],
-    agentImage: "/agents/dan.png",
-    agentLabel: "Dan · Morning Brief ready",
+    mockupImage: "/mockups/step-4-brief.png",
+    mockupAlt: "Step 4: Dan's 7 AM Morning Brief on mobile",
   },
 ];
 
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = React.useState(0);
-  const current = STEPS[activeStep];
 
   return (
     <section id="how-it-works" className="bg-[#0F172A] py-24 sm:py-32 text-white border-t border-white/10">
@@ -205,44 +176,27 @@ export function HowItWorksSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-[300px] sm:w-[320px] rounded-[42px] border-[6px] border-white/15 bg-[#162033] p-4 shadow-[0_30px_100px_rgba(0,113,227,0.28)]">
-              <div className="mx-auto mb-4 h-5 w-24 rounded-full bg-[#0F172A]" />
-              <div className="rounded-[28px] bg-white p-4 text-[#0F172A] min-h-[400px] flex flex-col justify-between">
-                <div>
-                  <span className="inline-block rounded-full bg-[#0071E3]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0071E3]">
-                    {current.screenBadge}
-                  </span>
-                  <h4 className="mt-3 font-display text-lg font-bold text-[#0F172A]">
-                    {current.screenTitle}
-                  </h4>
-
-                  <div className="mt-4 space-y-2.5">
-                    {current.screenItems.map((line) => (
-                      <div
-                        key={line}
-                        className="flex items-start gap-2 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-3 text-xs font-medium text-slate-700"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
-                        <span>{line}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 flex items-center gap-3 rounded-2xl bg-[#0F172A] p-3 text-white">
+            <div className="relative flex h-[460px] sm:h-[520px] w-full max-w-[330px] items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 m-auto h-[320px] w-[240px] rounded-full bg-[#0071E3]/25 blur-[90px]"
+              />
+              {STEPS.map((step, idx) => {
+                const isActive = idx === activeStep;
+                return (
                   <img
-                    src={current.agentImage}
-                    alt={current.agentLabel}
-                    className="h-10 w-10 rounded-xl object-cover object-top bg-white"
+                    key={step.num}
+                    src={step.mockupImage}
+                    alt={step.mockupAlt}
+                    className={cn(
+                      "absolute inset-0 m-auto h-full w-auto max-w-full object-contain select-none drop-shadow-[0_28px_50px_rgba(0,0,0,0.55)] transition-all duration-500 ease-out",
+                      isActive
+                        ? "opacity-100 scale-100 translate-y-0 z-10"
+                        : "opacity-0 scale-95 translate-y-2 pointer-events-none z-0"
+                    )}
                   />
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold">
-                      {current.agentLabel}
-                    </p>
-                    <p className="text-[10px] text-[#10B981]">Active · Kairozi</p>
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
 
