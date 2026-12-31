@@ -22,7 +22,7 @@ import {
   ProblemSolutionSection,
   TestimonialsSection,
 } from "@/components/marketing/interactive-sections";
-import { KAIROZI_CREW, PLATFORM_AGENTS } from "@/lib/agents/crew";
+import { KAIROZI_CREW } from "@/lib/agents/crew";
 import { DASHBOARD_URL } from "@/lib/constants";
 
 const MARQUEE_PLATFORMS = [
@@ -410,52 +410,118 @@ export default function HomePage() {
       <HowItWorksSection />
 
       {/* ════════════════════════════════════════════════════════════════
-          7. YOUR 6 CHANNELS HUB
+          7. INTEGRATIONS — Sintra-Style Minimal Split with Kairozi Phone
          ════════════════════════════════════════════════════════════════ */}
-      <section id="integrations" className="bg-[#0F172A] py-24 sm:py-28 text-white border-t border-white/10">
-        <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center mb-14">
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
-              Your online presence, covered on every channel that brings in buyers.
-            </h2>
-            <p className="mt-4 text-base text-slate-300">
-              No scattered tools you never open. One dedicated specialist for every handle that matters to your business.
-            </p>
-          </div>
+      <section
+        id="integrations"
+        className="relative overflow-hidden bg-[#0F172A] pt-24 sm:pt-32 pb-16 sm:pb-24 text-white border-t border-white/10"
+      >
+        <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
+            {/* Left: Minimal headline, owner-focused copy, and 6-platform icon grid */}
+            <div className="lg:col-span-5">
+              <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-white">
+                Connects directly to your social accounts.
+              </h2>
+              <p className="mt-6 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Your Kairozi crew does not live in a silo. Each specialist works directly inside the social accounts your customers already message and follow every day. Connect WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn in a few clicks so your agents have the context they need to reply to buyers, publish content, and report back to Dan without manual handoffs. No new processes to learn. Just smarter execution across your channels.
+              </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {PLATFORM_AGENTS.map((agent) => (
-              <Link
-                key={agent.slug}
-                href={`/agents/${agent.slug}`}
-                className="group flex items-center gap-4 rounded-[22px] border border-white/10 bg-[#162033] p-4 transition-all hover:border-[#0071E3]/60 hover:bg-[#1B2840]"
-              >
-                <div
-                  className="h-16 w-14 shrink-0 overflow-hidden rounded-2xl border border-white/10"
-                  style={{ backgroundColor: agent.pastelBg }}
+              {/* 6-Channel Official Brand Icon Grid (3x2) */}
+              <div className="mt-9 grid grid-cols-3 gap-4 max-w-[240px]">
+                {/* WhatsApp -> Watti */}
+                <Link
+                  href="/agents/watti"
+                  title="WhatsApp Business · Handled by Watti"
+                  aria-label="WhatsApp Business handled by Watti"
+                  className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <img
-                    src={agent.image}
-                    alt={agent.name}
-                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-base font-semibold text-white">
-                      {agent.platform}
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-white" />
-                  </div>
-                  <p className="mt-0.5 text-xs font-medium text-[#10B981]">
-                    Handled by {agent.name}
-                  </p>
-                  <p className="mt-1 line-clamp-1 text-xs text-slate-300">
-                    {agent.catchphrase}
-                  </p>
-                </div>
-              </Link>
-            ))}
+                  <svg viewBox="0 0 24 24" className="h-7 w-7 fill-current" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.97c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z" />
+                  </svg>
+                </Link>
+
+                {/* Instagram -> Isla */}
+                <Link
+                  href="/agents/isla"
+                  title="Instagram · Handled by Isla"
+                  aria-label="Instagram handled by Isla"
+                  className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#FEDA75] via-[#FA7E1E] via-40% to-[#962FBF] text-white shadow-lg transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <svg viewBox="0 0 24 24" className="h-7 w-7 fill-current" aria-hidden="true">
+                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+                  </svg>
+                </Link>
+
+                {/* Facebook -> Fabi */}
+                <Link
+                  href="/agents/fabi"
+                  title="Facebook · Handled by Fabi"
+                  aria-label="Facebook handled by Fabi"
+                  className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1877F2] text-white shadow-lg transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <svg viewBox="0 0 24 24" className="h-7 w-7 fill-current" aria-hidden="true">
+                    <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                  </svg>
+                </Link>
+
+                {/* TikTok -> Tikka */}
+                <Link
+                  href="/agents/tikka"
+                  title="TikTok · Handled by Tikka"
+                  aria-label="TikTok handled by Tikka"
+                  className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B0F19] border border-white/15 text-white shadow-lg transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                  </svg>
+                </Link>
+
+                {/* X (Twitter) -> Xander */}
+                <Link
+                  href="/agents/xander"
+                  title="X (Twitter) · Handled by Xander"
+                  aria-label="X handled by Xander"
+                  className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-[#162033] border border-white/15 text-white shadow-lg transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </Link>
+
+                {/* LinkedIn -> Lynn */}
+                <Link
+                  href="/agents/lynn"
+                  title="LinkedIn · Handled by Lynn"
+                  aria-label="LinkedIn handled by Lynn"
+                  className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0A66C2] text-white shadow-lg transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: Large Kairozi AI Integrations 3D iPhone PNG with #0F172A bottom fade */}
+            <div className="lg:col-span-7 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[560px]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 m-auto h-[340px] w-[320px] rounded-full bg-[#0071E3]/18 blur-[110px]"
+                />
+                <img
+                  src="/mockups/kairozi-integrations-phone.png"
+                  alt="Kairozi AI mobile integrations screen showing Facebook, Instagram, TikTok, and LinkedIn connected"
+                  className="relative z-10 w-full h-auto select-none drop-shadow-[0_32px_64px_rgba(0,0,0,0.55)]"
+                />
+                {/* Seamless bottom fade into #0F172A */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/75 to-transparent"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
