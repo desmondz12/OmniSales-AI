@@ -5,7 +5,6 @@ import {
   Check,
   Clock,
   Layers,
-  MessageCircle,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -294,9 +293,9 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Row 1 Full-Width Primary Blue (#0071E3) — Isla (Instagram) */}
-            <div className="lg:col-span-2 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0071E3] via-[#0062C4] to-[#0B3B78] p-7 sm:p-10 border border-white/15 shadow-[0_24px_70px_rgba(0,113,227,0.28)]">
-              <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8">
-                <div className="md:col-span-6 space-y-4">
+            <div className="lg:col-span-2 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0071E3] via-[#0062C4] to-[#0B3B78] px-7 pt-7 pb-0 sm:px-10 sm:pt-10 border border-white/15 shadow-[0_24px_70px_rgba(0,113,227,0.28)]">
+              <div className="grid grid-cols-1 md:grid-cols-12 items-end gap-6 md:gap-8">
+                <div className="md:col-span-5 space-y-4 pb-2 md:pb-10 self-center">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
                     Isla · Your Instagram Specialist
                   </span>
@@ -315,34 +314,18 @@ export default function HomePage() {
                   </Link>
                 </div>
 
-                <div className="md:col-span-6 flex items-end justify-center gap-4">
-                  <div className="w-52 rounded-2xl bg-white p-4 text-[#0F172A] shadow-2xl">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#0071E3]">
-                      Ready for You · 4 Posts
-                    </p>
-                    <p className="mt-1.5 text-xs font-semibold">
-                      Weekly Offer Carousel (5 Slides)
-                    </p>
-                    <div className="mt-3 space-y-1.5 text-[11px] text-slate-600">
-                      <div className="rounded-lg bg-[#F8FAFC] px-2.5 py-1.5">
-                        ✓ Written in your voice
-                      </div>
-                      <div className="rounded-lg bg-[#10B981]/10 px-2.5 py-1.5 text-[#047857] font-medium">
-                        ✓ 19 DMs answered overnight
-                      </div>
-                    </div>
-                  </div>
+                <div className="md:col-span-7 flex items-end justify-center">
                   <img
-                    src="/agents/isla.png"
-                    alt="Isla, Instagram AI Agent"
-                    className="h-56 w-44 rounded-2xl object-cover shadow-2xl border border-white/25"
+                    src="/mockups/bento-isla.png"
+                    alt="Isla standing beside an Instagram review phone mockup showing weekly offer carousels and answered DMs"
+                    className="w-full h-auto max-w-[540px] object-contain select-none drop-shadow-[0_22px_40px_rgba(15,23,42,0.45)]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Row 2 Left Emerald-Teal (#10B981) — Watti (WhatsApp) */}
-            <div className="overflow-hidden rounded-[28px] bg-gradient-to-br from-[#10B981] via-[#059669] to-[#064E3B] p-7 sm:p-8 border border-white/15 flex flex-col justify-between gap-6">
+            <div className="overflow-hidden rounded-[28px] bg-gradient-to-br from-[#10B981] via-[#059669] to-[#064E3B] px-7 pt-7 pb-0 sm:px-8 sm:pt-8 border border-white/15 flex flex-col justify-between gap-6">
               <div className="space-y-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
                   Watti · Your WhatsApp Closer
@@ -354,20 +337,11 @@ export default function HomePage() {
                   Answers pricing, stock, and delivery questions 24/7 and follows up with warm chats so ready buyers never go to a competitor.
                 </p>
               </div>
-              <div className="flex items-end justify-between gap-4">
-                <div className="flex-1 rounded-2xl bg-white p-3.5 text-[#0F172A] shadow-xl text-xs space-y-1.5">
-                  <div className="flex items-center gap-1.5 font-bold text-[#047857]">
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    <span>WhatsApp Live</span>
-                  </div>
-                  <p className="text-slate-600">
-                    &ldquo;Hi! Yes, we have it in stock today. Here is your quick order link.&rdquo;
-                  </p>
-                </div>
+              <div className="flex items-end justify-center pt-1">
                 <img
-                  src="/agents/watti.png"
-                  alt="Watti, WhatsApp AI Agent"
-                  className="h-40 w-32 shrink-0 rounded-2xl object-cover shadow-xl border border-white/25"
+                  src="/mockups/bento-watti.png"
+                  alt="Watti standing beside a WhatsApp Business phone chat replying instantly with XAF pricing and an order link"
+                  className="w-full h-auto max-w-[440px] object-contain select-none drop-shadow-[0_22px_40px_rgba(6,78,59,0.5)]"
                 />
               </div>
             </div>
