@@ -170,7 +170,7 @@ export function HowItWorksSection() {
     const updateOnScroll = () => {
       rafId = 0;
       const track = trackRef.current;
-      if (!track || window.innerWidth < 1024) return;
+      if (!track) return;
 
       const rect = track.getBoundingClientRect();
       const scrollable = track.offsetHeight - window.innerHeight;
@@ -208,7 +208,7 @@ export function HowItWorksSection() {
   const handleSelectStep = (idx: number) => {
     setActiveStep(idx);
     const track = trackRef.current;
-    if (!track || window.innerWidth < 1024) return;
+    if (!track) return;
 
     const trackTop = track.getBoundingClientRect().top + window.scrollY;
     const scrollable = track.offsetHeight - window.innerHeight;
@@ -221,31 +221,33 @@ export function HowItWorksSection() {
     });
   };
 
+  const currentStep = STEPS[activeStep];
+
   return (
     <section
       id="how-it-works"
       className="relative bg-[#0F172A] text-white"
     >
-      <div className="mx-auto max-w-2xl px-5 sm:px-8 pt-24 sm:pt-28 pb-6 lg:pb-0 text-center">
-        <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
+      <div className="mx-auto max-w-2xl px-5 sm:px-8 pt-20 sm:pt-28 pb-4 lg:pb-0 text-center">
+        <h2 className="font-display text-[30px] leading-[1.15] sm:text-5xl font-semibold tracking-tight">
           Go live in 10 minutes. Approve only what you want.
         </h2>
-        <p className="mt-4 text-base text-slate-300">
+        <p className="mt-4 text-sm sm:text-base text-slate-300">
           No prompt engineering and no bloated dashboards. Connect your accounts and let Dan onboard your team.
         </p>
       </div>
 
-      {/* Scroll runway on desktop for smooth sticky step transitions */}
-      <div ref={trackRef} className="relative lg:h-[300vh]">
-        <div className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-12 lg:py-16">
+      {/* Scroll runway on both mobile & desktop for smooth sticky step transitions (Sintra-style) */}
+      <div ref={trackRef} className="relative h-[260vh] lg:h-[300vh]">
+        <div className="sticky top-[72px] lg:top-0 h-[calc(100svh-72px)] lg:h-auto lg:min-h-screen flex items-center py-4 lg:py-16">
           <div className="mx-auto w-full max-w-[1220px] px-5 sm:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-16">
-              {/* Left: Large floating 3D iPhone stage */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-5 lg:gap-16">
+              {/* Left / Top on mobile: Large floating 3D iPhone stage */}
               <div className="lg:col-span-6 flex justify-center">
-                <div className="relative flex h-[500px] sm:h-[600px] lg:h-[min(78vh,740px)] w-full items-center justify-center">
+                <div className="relative flex h-[45svh] max-h-[410px] sm:h-[52svh] sm:max-h-[480px] lg:h-[min(78vh,740px)] lg:max-h-none w-full items-center justify-center">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 m-auto h-[420px] w-[320px] rounded-full bg-[#0071E3]/22 blur-[110px]"
+                    className="pointer-events-none absolute inset-0 m-auto h-[260px] w-[200px] lg:h-[420px] lg:w-[320px] rounded-full bg-[#0071E3]/22 blur-[90px] lg:blur-[110px]"
                   />
                   {STEPS.map((step, idx) => {
                     const isActive = idx === activeStep;
@@ -256,7 +258,7 @@ export function HowItWorksSection() {
                         src={step.mockupImage}
                         alt={step.mockupAlt}
                         className={cn(
-                          "absolute inset-0 m-auto h-full w-auto max-w-full object-contain select-none drop-shadow-[0_36px_70px_rgba(0,0,0,0.6)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+                          "absolute inset-0 m-auto h-full w-auto max-w-full object-contain select-none drop-shadow-[0_28px_56px_rgba(0,0,0,0.6)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
                           isActive
                             ? "opacity-100 scale-100 translate-y-0 z-10"
                             : isPast
@@ -269,8 +271,40 @@ export function HowItWorksSection() {
                 </div>
               </div>
 
-              {/* Right: Clean Sintra-style numbered steps with smooth expand & scroll bar */}
-              <div className="lg:col-span-6 divide-y divide-white/15">
+              {/* Mobile: Sintra-style centered active step caption + tap dots below phone */}
+              <div className="lg:hidden text-center mx-auto max-w-md px-2">
+                <div className="mb-3 flex items-center justify-center gap-2">
+                  {STEPS.map((step, idx) => {
+                    const isActive = idx === activeStep;
+                    return (
+                      <button
+                        key={step.num}
+                        type="button"
+                        onClick={() => handleSelectStep(idx)}
+                        aria-label={`Step ${step.num}: ${step.title}`}
+                        className={cn(
+                          "h-2 rounded-full transition-all duration-300 cursor-pointer",
+                          isActive ? "w-8 bg-[#0071E3]" : "w-2 bg-white/25 hover:bg-white/45"
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+                <div key={currentStep.num} className="animate-fade-up">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                    Step {currentStep.num} of {STEPS.length}
+                  </span>
+                  <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-white leading-snug">
+                    {currentStep.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                    {currentStep.body}
+                  </p>
+                </div>
+              </div>
+
+              {/* Desktop: Clean Sintra-style numbered steps with smooth expand & scroll bar */}
+              <div className="hidden lg:block lg:col-span-6 divide-y divide-white/15">
                 {STEPS.map((step, idx) => {
                   const isActive = idx === activeStep;
                   return (
@@ -400,6 +434,12 @@ export function PricingSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           {PLANS.map((plan) => {
             const isSelected = selected === plan.id;
+            const mobileOrderClass =
+              plan.id === "yearly"
+                ? "order-first md:order-none"
+                : plan.id === "quarterly"
+                  ? "order-2 md:order-none"
+                  : "order-3 md:order-none";
             return (
               <button
                 key={plan.id}
@@ -407,8 +447,9 @@ export function PricingSection() {
                 onClick={() => setSelected(plan.id)}
                 className={cn(
                   "relative flex flex-col justify-between rounded-[24px] p-6 text-left transition-all cursor-pointer border",
+                  mobileOrderClass,
                   isSelected
-                    ? "border-[#0071E3] bg-gradient-to-b from-[#0071E3]/25 via-[#162033] to-[#11192A] shadow-[0_0_40px_rgba(0,113,227,0.3)] scale-[1.02]"
+                    ? "border-[#0071E3] bg-gradient-to-b from-[#0071E3]/25 via-[#162033] to-[#11192A] shadow-[0_0_40px_rgba(0,113,227,0.3)] md:scale-[1.02]"
                     : "border-white/10 bg-[#162033] hover:border-white/25"
                 )}
               >
@@ -467,7 +508,7 @@ export function PricingSection() {
         <div className="mt-10 flex flex-col items-center gap-3">
           <a
             href={DASHBOARD_URL}
-            className="btn-shine inline-flex h-12 items-center justify-center rounded-full bg-[#0071E3] px-10 text-sm font-semibold text-white shadow-[0_12px_36px_rgba(0,113,227,0.4)] transition-all hover:bg-[#0062C4] hover:scale-[1.03]"
+            className="btn-shine inline-flex h-[52px] w-full sm:w-auto items-center justify-center rounded-full bg-[#0071E3] px-10 text-sm font-semibold text-white shadow-[0_12px_36px_rgba(0,113,227,0.4)] transition-all hover:bg-[#0062C4] hover:scale-[1.03]"
           >
             Put Your Team to Work ({PLANS.find((p) => p.id === selected)?.name})
           </a>

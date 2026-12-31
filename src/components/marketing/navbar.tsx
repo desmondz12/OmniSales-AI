@@ -13,8 +13,20 @@ export function MarketingNavbar() {
   const [hidden, setHidden] = React.useState(false);
   const [crewOpen, setCrewOpen] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [mobileCrewOpen, setMobileCrewOpen] = React.useState(false);
   const lastScrollY = React.useRef(0);
   const closeTimeout = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -183,52 +195,89 @@ export function MarketingNavbar() {
           </Link>
         </div>
 
-        {/* Mobile Menu Trigger */}
+        {/* Mobile Menu Trigger (44x44 Sintra-style rounded-square touch target) */}
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0F172A] hover:bg-[#0F172A]/5"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200/80 bg-white/95 text-[#0F172A] shadow-xs transition-colors hover:bg-[#F8FAFC]"
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Full-Screen Sintra-Style Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-b border-slate-200 bg-white px-5 pb-6 pt-3 shadow-xl max-h-[82vh] overflow-y-auto">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Your Kairozi Crew
-          </p>
-          <div className="grid grid-cols-2 gap-2 mb-5">
-            {KAIROZI_CREW.map((agent) => (
-              <Link
-                key={agent.slug}
-                href={`/agents/${agent.slug}`}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-[#F8FAFC] p-2"
-              >
-                <img
-                  src={agent.image}
-                  alt={agent.name}
-                  className="h-9 w-9 rounded-xl object-cover object-top"
-                />
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[#0F172A]">
-                    {agent.name}
-                  </div>
-                  <div className="truncate text-[11px] text-slate-500">
-                    {agent.platformShort}
-                  </div>
-                </div>
-              </Link>
-            ))}
+        <div className="md:hidden fixed inset-0 z-50 flex h-[100dvh] flex-col justify-between bg-white">
+          {/* Top Bar */}
+          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-slate-100 px-5">
+            <Link
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Kairozi Home"
+            >
+              <KairoziLogo variant="full" size="md" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#0F172A]"
+              aria-label="Close menu"
+            >
+              <X className="h-5 w-5" />
+            </button>
           </div>
 
-          <div className="flex flex-col gap-1 border-t border-slate-100 pt-3">
+          {/* Scrollable Links + Crew Accordion */}
+          <div className="flex-1 overflow-y-auto px-5 py-2 divide-y divide-slate-100">
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileCrewOpen((v) => !v)}
+                className="flex h-16 w-full items-center justify-between text-left text-base font-semibold text-[#0F172A]"
+              >
+                <span>Your Crew (7 Agents)</span>
+                <ChevronDown
+                  className={cn(
+                    "h-5 w-5 text-slate-400 transition-transform duration-200",
+                    mobileCrewOpen && "rotate-180 text-[#0071E3]"
+                  )}
+                />
+              </button>
+              {mobileCrewOpen && (
+                <div className="grid grid-cols-2 gap-2 pb-4">
+                  {KAIROZI_CREW.map((agent) => (
+                    <Link
+                      key={agent.slug}
+                      href={`/agents/${agent.slug}`}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-[#F8FAFC] p-2.5"
+                    >
+                      <img
+                        src={agent.image}
+                        alt={agent.name}
+                        className="h-10 w-10 shrink-0 rounded-xl object-cover object-top"
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-[#0F172A]">
+                          {agent.name}
+                        </div>
+                        <div className="truncate text-[11px] text-slate-500">
+                          {agent.platformShort}
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {[
               { label: "What They Do", href: "/#automations" },
               { label: "How It Works", href: "/#how-it-works" },
+              { label: "Your 6 Channels", href: "/#integrations" },
+              { label: "Compare", href: "/#compare" },
               { label: "Pricing", href: "/#pricing" },
               { label: "FAQ", href: "/#faq" },
             ].map((item) => (
@@ -236,27 +285,30 @@ export function MarketingNavbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+                className="flex h-15 items-center justify-between text-base font-semibold text-[#0F172A] hover:text-[#0071E3] transition-colors"
               >
-                {item.label}
+                <span>{item.label}</span>
+                <ArrowRight className="h-4 w-4 text-slate-300" />
               </Link>
             ))}
           </div>
 
-          <div className="mt-4 flex flex-col gap-2.5">
-            <Link
-              href="/#pricing"
-              onClick={() => setMobileOpen(false)}
-              className="btn-shine flex h-11 items-center justify-center rounded-full bg-[#0071E3] text-sm font-semibold text-white"
-            >
-              Get Kairozi
-            </Link>
+          {/* Bottom-Pinned Full-Width 52px Pill CTAs */}
+          <div className="shrink-0 border-t border-slate-100 bg-white px-5 py-4 flex flex-col gap-3">
             <a
               href={DASHBOARD_URL}
-              className="flex h-10 items-center justify-center rounded-full border border-slate-200 text-sm font-medium text-[#0F172A]"
+              className="flex h-[52px] w-full items-center justify-center rounded-full border border-slate-300 text-sm font-semibold text-[#0F172A]"
             >
               Log in
             </a>
+            <Link
+              href="/#pricing"
+              onClick={() => setMobileOpen(false)}
+              className="btn-shine flex h-[52px] w-full items-center justify-center rounded-full bg-[#0071E3] text-sm font-semibold text-white shadow-md"
+            >
+              Put Your Team to Work
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
           </div>
         </div>
       )}

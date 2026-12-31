@@ -103,13 +103,13 @@ const COMPARISON_ROWS: Array<{
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-[#0F172A]">
       <MarketingNavbar />
 
       {/* ════════════════════════════════════════════════════════════════
           1. HERO — Clean Kairozi Brand Canvas (#F8FAFC + subtle #0071E3 tint)
          ════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#EEF4FB] pt-[112px] pb-8">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#EEF4FB] pt-[88px] sm:pt-[112px] pb-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-[#0071E3]/[0.07] blur-3xl"
@@ -119,20 +119,20 @@ export default function HomePage() {
           className="pointer-events-none absolute bottom-0 left-0 h-[320px] w-[320px] rounded-full bg-[#10B981]/[0.07] blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1160px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6 min-h-[540px]">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-5 space-y-6">
+        <div className="relative mx-auto max-w-[1160px] px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-7 lg:gap-6 lg:min-h-[540px]">
+            {/* Left Copy Column (Centered on mobile like Sintra, left-aligned on desktop) */}
+            <div className="order-2 lg:order-1 lg:col-span-5 space-y-5 sm:space-y-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#0071E3]/20 bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0071E3] shadow-2xs">
                 <span className="h-2 w-2 rounded-full bg-[#10B981]" />
                 <span>Built for busy business owners</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-[52px] font-semibold tracking-tight text-[#0F172A] leading-[1.08]">
+              <h1 className="font-display text-[30px] leading-[1.14] sm:text-[48px] lg:text-[52px] font-semibold tracking-tight text-[#0F172A]">
                 Run your business. Let Kairozi run your online presence.
               </h1>
 
-              <p className="text-base text-slate-600 leading-relaxed">
+              <p className="mx-auto lg:mx-0 max-w-md lg:max-w-none text-base text-slate-600 leading-relaxed">
                 You get six dedicated AI agents for WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn.{" "}
                 <strong className="font-semibold text-[#0F172A]">Dan</strong> checks on all six and sends you one clear Morning Brief every day.
               </p>
@@ -140,14 +140,14 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row gap-3 pt-1">
                 <Link
                   href="#pricing"
-                  className="btn-shine inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#0071E3] px-7 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,113,227,0.28)] transition-all hover:bg-[#0062C4] hover:scale-[1.02] active:scale-[0.98]"
+                  className="btn-shine inline-flex h-[52px] w-full sm:w-auto sm:flex-1 items-center justify-center rounded-full bg-[#0071E3] px-7 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,113,227,0.28)] transition-all hover:bg-[#0062C4] hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Put Your Team to Work
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
                 <Link
                   href="#crew"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-slate-300/80 bg-white px-6 text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
+                  className="inline-flex h-[52px] w-full sm:w-auto items-center justify-center rounded-full border border-slate-300/80 bg-white px-6 text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
                 >
                   Meet Your 7 Agents
                 </Link>
@@ -158,7 +158,7 @@ export default function HomePage() {
               </p>
 
               {/* Mini Avatar Stack */}
-              <div className="flex items-center gap-3 pt-1">
+              <div className="flex items-center justify-center lg:justify-start gap-3 pt-1">
                 <div className="flex -space-x-2">
                   {KAIROZI_CREW.map((agent) => (
                     <Link
@@ -176,22 +176,22 @@ export default function HomePage() {
                     </Link>
                   ))}
                 </div>
-                <span className="text-xs font-medium text-slate-600">
+                <span className="text-xs font-medium text-slate-600 text-left">
                   Dan + all 6 specialists included in every plan
                 </span>
               </div>
             </div>
 
-            {/* Right Crew Visual */}
-            <div className="lg:col-span-7 flex flex-col items-center">
-              <div className="relative w-full">
+            {/* Right Crew Visual (Appears first on mobile like Sintra hero) */}
+            <div className="order-1 lg:order-2 lg:col-span-7 flex flex-col items-center">
+              <div className="relative w-full max-w-[460px] lg:max-w-none">
                 <img
                   src="/agents/crew-group.png"
                   alt="Your Kairozi Crew: Isla, Watti, Lynn, Dan, Xander, Tikka, and Fabi"
                   className="w-full h-auto object-contain mix-blend-multiply select-none"
                 />
               </div>
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-500">
+              <div className="mt-2 hidden sm:flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-500">
                 <span>Isla (IG)</span>
                 <span>·</span>
                 <span>Watti (WA)</span>
@@ -228,16 +228,16 @@ export default function HomePage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════
-          2. STATS TRUST STRIP — Pure White (#FFFFFF)
+          2. STATS TRUST STRIP — Pure White (#FFFFFF), Sintra Mobile Card
          ════════════════════════════════════════════════════════════════ */}
-      <section className="bg-white py-20 border-b border-slate-100">
-        <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
-          <h2 className="text-center font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A]">
+      <section className="bg-white py-16 sm:py-20 border-b border-slate-100">
+        <div className="mx-auto max-w-[1060px] px-4 sm:px-8">
+          <h2 className="text-center font-display text-xl sm:text-3xl font-semibold tracking-tight text-[#0F172A]">
             One focused AI crew built{" "}
             <span className="text-[#0071E3]">exclusively for your online presence</span>
           </h2>
 
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-slate-200">
+          <div className="mt-8 sm:mt-12 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] px-5 divide-y divide-slate-200/80 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:divide-y-0 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-8 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-slate-200">
             {[
               { icon: Bot, metric: "7 Agents", caption: "6 specialists + Dan leading them" },
               { icon: Layers, metric: "6 Channels", caption: "WA, IG, FB, TikTok, X & LI" },
@@ -249,15 +249,17 @@ export default function HomePage() {
               return (
                 <div
                   key={item.metric}
-                  className="flex flex-col items-center text-center px-4"
+                  className="flex flex-row-reverse sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center py-4 sm:py-0 sm:px-4"
                 >
-                  <Icon className="h-5 w-5 text-[#0071E3] mb-3" />
-                  <span className="font-display text-3xl sm:text-4xl font-bold text-[#0F172A]">
-                    {item.metric}
-                  </span>
-                  <span className="mt-1.5 text-xs text-slate-500 max-w-[160px]">
-                    {item.caption}
-                  </span>
+                  <Icon className="h-6 w-6 sm:h-5 sm:w-5 shrink-0 text-[#0071E3] sm:mb-3" />
+                  <div className="sm:flex sm:flex-col sm:items-center">
+                    <span className="block font-display text-2xl sm:text-4xl font-bold text-[#0F172A]">
+                      {item.metric}
+                    </span>
+                    <span className="mt-0.5 sm:mt-1.5 block text-xs text-slate-500 max-w-[200px] sm:max-w-[160px]">
+                      {item.caption}
+                    </span>
+                  </div>
                 </div>
               );
             })}
@@ -419,16 +421,16 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
             {/* Left: Minimal headline, owner-focused copy, and 6-platform icon grid */}
-            <div className="lg:col-span-5">
-              <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-white">
+            <div className="lg:col-span-5 text-center lg:text-left">
+              <h2 className="font-display text-[32px] sm:text-5xl font-semibold tracking-tight leading-[1.08] text-white">
                 Connects directly to your social accounts.
               </h2>
-              <p className="mt-6 text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="mt-5 sm:mt-6 text-sm sm:text-base text-slate-300 leading-relaxed">
                 Your Kairozi crew does not live in a silo. Each specialist works directly inside the social accounts your customers already message and follow every day. Connect WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn in a few clicks so your agents have the context they need to reply to buyers, publish content, and report back to Dan without manual handoffs. No new processes to learn. Just smarter execution across your channels.
               </p>
 
               {/* 6-Channel Official Brand Icon Grid (3x2) */}
-              <div className="mt-9 grid grid-cols-3 gap-4 max-w-[240px]">
+              <div className="mt-8 sm:mt-9 mx-auto lg:mx-0 grid grid-cols-3 gap-4 max-w-[228px]">
                 {/* WhatsApp -> Watti */}
                 <Link
                   href="/agents/watti"
@@ -505,7 +507,7 @@ export default function HomePage() {
 
             {/* Right: Large Kairozi AI Integrations 3D iPhone PNG with #0F172A bottom fade */}
             <div className="lg:col-span-7 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[560px]">
+              <div className="relative w-full max-w-[290px] sm:max-w-[480px] lg:max-w-[560px]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 m-auto h-[340px] w-[320px] rounded-full bg-[#0071E3]/18 blur-[110px]"
@@ -531,7 +533,7 @@ export default function HomePage() {
          ════════════════════════════════════════════════════════════════ */}
       <section
         id="cameroon"
-        className="relative flex min-h-[72vh] sm:min-h-[82vh] lg:min-h-[90vh] w-full items-end justify-center overflow-hidden bg-[#0F172A]"
+        className="relative flex min-h-[440px] sm:min-h-[75vh] lg:min-h-[90vh] w-full items-end justify-center overflow-hidden bg-[#0F172A]"
       >
         <img
           src="/sections/cameroon-businesses.jpg"
@@ -546,18 +548,18 @@ export default function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0F172A] via-[#0F172A]/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 bg-gradient-to-b from-[#0F172A] via-[#0F172A]/45 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#0F172A] from-5% via-[#0F172A]/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] sm:h-[55%] bg-gradient-to-t from-[#0F172A] from-5% via-[#0F172A]/80 to-transparent"
         />
 
-        <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 pb-14 sm:pb-20 text-center">
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-white drop-shadow-[0_6px_28px_rgba(15,23,42,0.85)]">
+        <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 pb-10 sm:pb-20 text-center">
+          <h2 className="font-display text-[30px] sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-white drop-shadow-[0_6px_28px_rgba(15,23,42,0.85)]">
             Built for Cameroonian Businesses
           </h2>
-          <p className="mt-4 mx-auto max-w-xl text-base sm:text-lg text-slate-200/90 leading-relaxed">
+          <p className="mt-3 sm:mt-4 mx-auto max-w-xl text-sm sm:text-lg text-slate-200/90 leading-relaxed">
             Your AI crew answering buyers and growing your online presence. Even while you sleep.
           </p>
         </div>
@@ -645,7 +647,63 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto pb-4">
+          {/* Mobile-only Sintra-style fixed 5-column comparison grid (zero horizontal scroll) */}
+          <div className="md:hidden">
+            <div className="grid grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,0.65fr))] items-end gap-1 text-center text-[10px] font-semibold text-slate-400">
+              <div className="text-left pb-2.5 pr-1">Feature</div>
+              <div className="rounded-t-xl bg-[#0071E3] pt-2.5 pb-2.5 text-white shadow-md">
+                <div className="mx-auto mb-1 h-8 w-8 overflow-hidden rounded-lg border border-white bg-[#FEF3C7]">
+                  <img
+                    src="/agents/dan.png"
+                    alt="Dan"
+                    className="h-full w-full object-cover object-[center_22%] scale-125"
+                  />
+                </div>
+                <span className="font-display text-[10px] font-bold">Kairozi</span>
+              </div>
+              <div className="pb-2.5">ChatGPT</div>
+              <div className="pb-2.5">Hootsuite</div>
+              <div className="pb-2.5">Sintra</div>
+            </div>
+
+            <div className="divide-y divide-white/10 rounded-2xl bg-[#162033] border border-white/10 overflow-hidden">
+              {COMPARISON_ROWS.map((row) => (
+                <div
+                  key={row.feature}
+                  className="grid grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,0.65fr))] items-stretch gap-1"
+                >
+                  <div className="py-3.5 pl-3 pr-1.5 text-[11px] leading-snug font-medium text-slate-200 flex items-center">
+                    {row.feature}
+                  </div>
+                  <div className="flex items-center justify-center bg-[#0071E3]">
+                    <Check className="h-4 w-4 text-white stroke-[3]" />
+                  </div>
+                  {[row.chatgpt, row.hootsuite, row.sintra].map((val, idx) => (
+                    <div key={idx} className="flex items-center justify-center py-3.5">
+                      {val ? (
+                        <Check className="h-4 w-4 text-[#10B981]" />
+                      ) : (
+                        <XIcon className="h-3.5 w-3.5 text-slate-500" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5">
+              <Link
+                href="#pricing"
+                className="btn-shine flex h-[52px] w-full items-center justify-center rounded-full bg-[#0071E3] text-sm font-semibold text-white shadow-lg"
+              >
+                Get Kairozi
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Desktop 6-column comparison matrix */}
+          <div className="hidden md:block overflow-x-auto pb-4">
             <div className="min-w-[720px] pt-12">
               <div className="grid grid-cols-6 items-end gap-2 px-4 text-center text-xs font-semibold text-slate-400">
                 <div className="text-left pb-3">What You Get</div>
