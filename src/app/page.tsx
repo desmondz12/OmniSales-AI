@@ -484,7 +484,7 @@ export default function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#0F172A] via-[#0F172A]/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#0F172A] from-5% via-[#0F172A]/75 to-transparent"
         />
 
         <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 pb-14 sm:pb-20 text-center">
@@ -500,7 +500,7 @@ export default function HomePage() {
       {/* ════════════════════════════════════════════════════════════════
           8. BENEFITS BENTO GRID (3-over-2)
          ════════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#0F172A] py-24 sm:py-28 text-white border-t border-white/10">
+      <section className="bg-[#0F172A] py-24 sm:py-28 text-white">
         <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center mb-14">
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
