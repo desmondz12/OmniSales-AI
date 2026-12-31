@@ -224,7 +224,7 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="relative bg-[#0F172A] text-white border-t border-white/10"
+      className="relative bg-[#0F172A] text-white"
     >
       <div className="mx-auto max-w-2xl px-5 sm:px-8 pt-24 sm:pt-28 pb-6 lg:pb-0 text-center">
         <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
@@ -386,7 +386,7 @@ export function PricingSection() {
   const [selected, setSelected] = React.useState<string>("yearly");
 
   return (
-    <section id="pricing" className="bg-[#0F172A] py-24 sm:py-32 text-white border-t border-white/10">
+    <section id="pricing" className="bg-[#0F172A] py-24 sm:py-32 text-white">
       <div className="mx-auto max-w-[960px] px-5 sm:px-8">
         <div className="text-center mb-14">
           <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
@@ -544,7 +544,7 @@ export function TestimonialsSection() {
   const shown = expanded ? TESTIMONIALS : TESTIMONIALS.slice(0, 3);
 
   return (
-    <section className="bg-[#0F172A] py-24 sm:py-28 text-white border-t border-white/10">
+    <section className="bg-[#0F172A] py-24 sm:py-28 text-white">
       <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center mb-14">
           <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
@@ -636,7 +636,7 @@ export function FaqSection() {
   const [openIdx, setOpenIdx] = React.useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-[#0F172A] py-24 sm:py-32 text-white border-t border-white/10">
+    <section id="faq" className="bg-[#0F172A] py-24 sm:py-32 text-white">
       <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">

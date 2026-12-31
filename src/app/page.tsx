@@ -279,7 +279,7 @@ export default function HomePage() {
           5. AUTOMATION BENTO SHOWCASE — Strictly Kairozi Palette
              (#0071E3 Primary | #10B981 Emerald-Teal | #0F172A + Gold Nuance)
          ════════════════════════════════════════════════════════════════ */}
-      <section id="automations" className="bg-[#0F172A] py-24 sm:py-32 text-white border-t border-white/10">
+      <section id="automations" className="bg-[#0F172A] py-24 sm:py-32 text-white">
         <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center mb-14">
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.12]">
@@ -414,7 +414,7 @@ export default function HomePage() {
          ════════════════════════════════════════════════════════════════ */}
       <section
         id="integrations"
-        className="relative overflow-hidden bg-[#0F172A] pt-24 sm:pt-32 pb-16 sm:pb-24 text-white border-t border-white/10"
+        className="relative overflow-hidden bg-[#0F172A] pt-24 sm:pt-32 pb-16 sm:pb-24 text-white"
       >
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
@@ -634,7 +634,7 @@ export default function HomePage() {
       {/* ════════════════════════════════════════════════════════════════
           9. COMPETITOR COMPARISON MATRIX — Highlighted #0071E3 Column
          ════════════════════════════════════════════════════════════════ */}
-      <section id="compare" className="bg-[#0F172A] py-24 sm:py-32 text-white border-t border-white/10">
+      <section id="compare" className="bg-[#0F172A] py-24 sm:py-32 text-white">
         <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
           <div className="mx-auto max-w-xl text-center mb-16">
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight">
@@ -728,7 +728,7 @@ export default function HomePage() {
       {/* ════════════════════════════════════════════════════════════════
           12. FINAL CTA BANNER
          ════════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#0F172A] py-24 sm:py-32 text-white border-t border-white/10">
+      <section className="bg-[#0F172A] py-24 sm:py-32 text-white">
         <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
           <div className="rounded-[32px] border border-[#0071E3]/40 bg-gradient-to-br from-[#162033] via-[#0F172A] to-[#0B1F3A] p-8 sm:p-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">

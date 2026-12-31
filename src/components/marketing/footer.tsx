@@ -18,7 +18,7 @@ export function MarketingFooter() {
   };
 
   return (
-    <footer className="bg-[#0F172A] text-white pt-16 pb-12 border-t border-white/10">
+    <footer className="bg-[#0F172A] text-white pt-16 pb-12">
       <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
         {/* Dan Morning Brief Preview Banner */}
         <div className="relative mb-20 rounded-3xl bg-gradient-to-br from-[#0071E3] via-[#0062C4] to-[#0F172A] p-6 sm:p-8 shadow-[0_24px_80px_rgba(0,113,227,0.3)] border border-white/15">
