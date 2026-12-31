@@ -20,6 +20,7 @@ export interface AgentProfile {
   heroHeadline: string;
   heroBullets: [string, string, string];
   image: string;
+  animatedImage: string;
   accentColor: string;
   pastelBg: string;
   badgeTextColor: string;
@@ -62,6 +63,7 @@ export const KAIROZI_CREW: AgentProfile[] = [
       "Shares your promos and business updates across all six agents from one message",
     ],
     image: "/agents/dan.png",
+    animatedImage: "/agents/animated/dan.gif",
     accentColor: "#F5B841",
     pastelBg: "#FEF3C7",
     badgeTextColor: "#B45309",
@@ -133,6 +135,7 @@ export const KAIROZI_CREW: AgentProfile[] = [
       "Hands off complex or VIP orders to you with a quick summary",
     ],
     image: "/agents/watti.png",
+    animatedImage: "/agents/animated/watti.gif",
     accentColor: "#10B981",
     pastelBg: "#DCFCE7",
     badgeTextColor: "#047857",
@@ -204,6 +207,7 @@ export const KAIROZI_CREW: AgentProfile[] = [
       "Protects your reach during your busiest weeks with consistent posting",
     ],
     image: "/agents/isla.png",
+    animatedImage: "/agents/animated/isla.gif",
     accentColor: "#0071E3",
     pastelBg: "#EFF6FF",
     badgeTextColor: "#0071E3",
@@ -275,6 +279,7 @@ export const KAIROZI_CREW: AgentProfile[] = [
       "Hides spam links and flags urgent customer issues to Dan",
     ],
     image: "/agents/fabi.png",
+    animatedImage: "/agents/animated/fabi.gif",
     accentColor: "#0071E3",
     pastelBg: "#DBEAFE",
     badgeTextColor: "#1D4ED8",
@@ -346,6 +351,7 @@ export const KAIROZI_CREW: AgentProfile[] = [
       "Replies to TikTok comments and DMs quickly to drive profile clicks",
     ],
     image: "/agents/tikka.png",
+    animatedImage: "/agents/animated/tikka.gif",
     accentColor: "#10B981",
     pastelBg: "#ECFDF5",
     badgeTextColor: "#047857",
@@ -418,6 +424,7 @@ export const KAIROZI_CREW: AgentProfile[] = [
       "Answers mentions and X DMs promptly while flagging key leads",
     ],
     image: "/agents/xander.png",
+    animatedImage: "/agents/animated/xander.gif",
     accentColor: "#0F172A",
     pastelBg: "#F1F5F9",
     badgeTextColor: "#0F172A",
@@ -489,6 +496,7 @@ export const KAIROZI_CREW: AgentProfile[] = [
       "Follows up with inbound LinkedIn messages to book discovery calls",
     ],
     image: "/agents/lynn.png",
+    animatedImage: "/agents/animated/lynn.gif",
     accentColor: "#0071E3",
     pastelBg: "#E0F2FE",
     badgeTextColor: "#0369A1",

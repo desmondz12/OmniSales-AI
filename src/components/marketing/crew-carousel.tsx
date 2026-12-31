@@ -130,7 +130,7 @@ export function CrewCarousel() {
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <div className="relative mx-auto h-[360px] sm:h-[440px] w-full max-w-[940px]">
+          <div className="relative mx-auto h-[455px] sm:h-[530px] w-full max-w-[940px]">
             {KAIROZI_CREW.map((agent, idx) => {
               const offset = getSignedOffset(idx);
               const absOffset = Math.abs(offset);
@@ -141,9 +141,9 @@ export function CrewCarousel() {
                 offset === 0
                   ? "0%"
                   : offset === -1
-                    ? "-104%"
+                    ? "-106%"
                     : offset === 1
-                      ? "104%"
+                      ? "106%"
                       : offset < 0
                         ? "-185%"
                         : "185%";
@@ -165,24 +165,25 @@ export function CrewCarousel() {
                         : "none",
                   }}
                   className={cn(
-                    "absolute left-1/2 top-0 -ml-[128px] sm:-ml-[155px] w-[256px] sm:w-[310px] will-change-transform",
+                    "absolute left-1/2 top-0 -ml-[125px] sm:-ml-[145px] w-[250px] sm:w-[290px] will-change-transform",
                     isSide && "cursor-pointer hover:!opacity-75",
                     !isActive && !isSide && "pointer-events-none"
                   )}
                 >
                   <div
                     className={cn(
-                      "group relative overflow-hidden rounded-[24px] border bg-[#162033] transition-shadow duration-500",
+                      "group relative overflow-hidden rounded-[26px] border bg-[#162033] transition-shadow duration-500",
                       isActive
                         ? "border-[#0071E3]/60 shadow-[0_30px_90px_rgba(0,113,227,0.32)]"
                         : "border-white/10"
                     )}
                   >
-                    <div className="aspect-[3/4] w-full overflow-hidden">
+                    <div className="aspect-[9/16] w-full overflow-hidden bg-[#0F172A]">
                       <img
-                        src={agent.image}
+                        src={agent.animatedImage}
                         alt={`${agent.name}, ${agent.role}`}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        loading={absOffset <= 1 ? "eager" : "lazy"}
+                        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     </div>
                   </div>
