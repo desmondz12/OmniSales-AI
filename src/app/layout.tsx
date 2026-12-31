@@ -3,9 +3,9 @@ import "./globals.css";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 
 export const metadata: Metadata = {
-  title: "Kairozi — Meet Dan & Your Social Media AI Crew",
+  title: "Kairozi: Run your business. Let Kairozi run your online presence.",
   description:
-    "Six dedicated AI agents for WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn—led by Dan, who checks on your crew and delivers your daily Morning Brief.",
+    "You get six dedicated AI agents for WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn. Dan checks on all six and sends you one clear Morning Brief every day.",
   icons: {
     icon: [
       { url: "/brand/kairozi-icon.png", type: "image/png" },

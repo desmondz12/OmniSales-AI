@@ -10,7 +10,6 @@ export function AgentAutomationsAccordion({ agent }: { agent: AgentProfile }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
-      {/* Left Accordion */}
       <div className="lg:col-span-6 divide-y divide-slate-200 border-t border-b border-slate-200">
         {agent.automations.map((item, idx) => {
           const isOpen = idx === openIdx;
@@ -24,7 +23,7 @@ export function AgentAutomationsAccordion({ agent }: { agent: AgentProfile }) {
                 <span className="font-display text-lg font-semibold text-[#0F172A]">
                   {item.title}
                 </span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 text-[#0071E3]">
                   {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
                 </span>
               </button>
@@ -38,24 +37,14 @@ export function AgentAutomationsAccordion({ agent }: { agent: AgentProfile }) {
         })}
       </div>
 
-      {/* Right Pastel Preview Card */}
       <div className="lg:col-span-6">
-        <div
-          className="rounded-[28px] p-6 sm:p-8 border border-black/5 shadow-sm"
-          style={{ backgroundColor: agent.pastelBg }}
-        >
-          <div className="rounded-2xl bg-white p-5 shadow-md border border-slate-100 space-y-4">
+        <div className="rounded-[28px] bg-[#0F172A] p-6 sm:p-8 border border-slate-200/20 shadow-lg">
+          <div className="rounded-2xl bg-white p-5 shadow-md space-y-4">
             <div className="flex items-center justify-between">
-              <span
-                className="rounded-full px-3 py-1 text-[11px] font-bold"
-                style={{
-                  backgroundColor: agent.pastelBg,
-                  color: agent.badgeTextColor,
-                }}
-              >
-                {agent.name} • Active Workflow
+              <span className="rounded-full bg-[#0071E3]/10 px-3 py-1 text-[11px] font-bold text-[#0071E3]">
+                {agent.name} · Active Workflow
               </span>
-              <span className="text-[11px] font-medium text-emerald-600">
+              <span className="text-[11px] font-semibold text-[#10B981]">
                 ● Live
               </span>
             </div>
@@ -75,7 +64,7 @@ export function AgentAutomationsAccordion({ agent }: { agent: AgentProfile }) {
                 <p className="font-semibold text-[#0F172A]">
                   {agent.chatExample.actionBadge}
                 </p>
-                <p className="text-slate-500">Synced with Dan&apos;s Morning Brief</p>
+                <p className="text-slate-500">Reported daily in Dan&apos;s Morning Brief</p>
               </div>
             </div>
           </div>
@@ -105,7 +94,7 @@ export function AgentFaqAccordion({ agent }: { agent: AgentProfile }) {
               <ChevronDown
                 className={cn(
                   "h-5 w-5 shrink-0 text-slate-400 transition-transform",
-                  isOpen && "rotate-180 text-[#0F172A]"
+                  isOpen && "rotate-180 text-[#0071E3]"
                 )}
               />
             </button>

@@ -24,19 +24,18 @@ export function CrewCarousel() {
   ];
 
   return (
-    <section id="crew" className="bg-black py-24 sm:py-32 text-white overflow-hidden">
+    <section id="crew" className="bg-[#0F172A] py-24 sm:py-32 text-white overflow-hidden">
       <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
-        {/* Intro Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-white/80 mb-5">
-            <Sparkles className="h-3.5 w-3.5 text-[#0071E3]" />
-            <span>One specialist per social channel • Led by Dan</span>
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-white/85 mb-5">
+            <Sparkles className="h-3.5 w-3.5 text-[#10B981]" />
+            <span>Six specialists for your channels · Led by Dan</span>
           </div>
           <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12]">
-            Meet your dedicated social media AI crew
+            Six specialists working for your business, every hour of the day.
           </h2>
-          <p className="mt-4 text-base text-white/60 leading-relaxed">
-            Instead of one generic chatbot juggling everything, Kairozi gives every social platform its own trained AI agent—and Dan keeps them all aligned.
+          <p className="mt-4 text-base text-slate-300 leading-relaxed">
+            Generic AI writes the same flat post for every app. Your Kairozi crew gives each platform its own trained specialist, and Dan keeps them all aligned with your goals.
           </p>
         </div>
 
@@ -52,16 +51,16 @@ export function CrewCarousel() {
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer border",
                   isSelected
-                    ? "bg-white text-[#0F172A] border-white shadow-lg"
-                    : "bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#0071E3] text-white border-[#0071E3] shadow-lg shadow-[#0071E3]/30"
+                    : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white"
                 )}
               >
                 <span
                   className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: agent.accentColor }}
+                  style={{ backgroundColor: isSelected ? "#FFFFFF" : agent.accentColor }}
                 />
                 <span>{agent.name}</span>
-                <span className={cn("text-[11px]", isSelected ? "text-slate-500" : "text-white/40")}>
+                <span className={cn("text-[11px]", isSelected ? "text-white/80" : "text-slate-400")}>
                   {agent.platformShort}
                 </span>
               </button>
@@ -71,12 +70,11 @@ export function CrewCarousel() {
 
         {/* 3-Card Interactive Showcase */}
         <div className="relative mt-12">
-          {/* Left / Right Circular Navigation Arrows */}
           <button
             type="button"
             onClick={prev}
             aria-label="Previous agent"
-            className="absolute left-0 sm:left-2 top-[42%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur-md transition-all hover:bg-white hover:text-black cursor-pointer"
+            className="absolute left-0 sm:left-2 top-[42%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0F172A]/85 text-white backdrop-blur-md transition-all hover:bg-[#0071E3] hover:border-[#0071E3] cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -84,7 +82,7 @@ export function CrewCarousel() {
             type="button"
             onClick={next}
             aria-label="Next agent"
-            className="absolute right-0 sm:right-2 top-[42%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur-md transition-all hover:bg-white hover:text-black cursor-pointer"
+            className="absolute right-0 sm:right-2 top-[42%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0F172A]/85 text-white backdrop-blur-md transition-all hover:bg-[#0071E3] hover:border-[#0071E3] cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -105,16 +103,16 @@ export function CrewCarousel() {
                 >
                   <div
                     className={cn(
-                      "group relative overflow-hidden rounded-[24px] border bg-[#121214] transition-all",
+                      "group relative overflow-hidden rounded-[24px] border bg-[#162033] transition-all",
                       isActive
-                        ? "border-white/25 shadow-[0_30px_90px_rgba(0,113,227,0.22)]"
+                        ? "border-[#0071E3]/60 shadow-[0_30px_90px_rgba(0,113,227,0.3)]"
                         : "border-white/10"
                     )}
                   >
                     <div className="aspect-[3/4] w-full overflow-hidden">
                       <img
                         src={agent.image}
-                        alt={`${agent.name} — ${agent.role}`}
+                        alt={`${agent.name}, ${agent.role}`}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
@@ -124,50 +122,50 @@ export function CrewCarousel() {
             })}
           </div>
 
-          {/* Active Agent Bio Below Carousel */}
+          {/* Active Agent Bio */}
           <div className="mx-auto mt-10 max-w-xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: active.accentColor }}
               />
               <span>{active.platform}</span>
               {active.isLead && (
-                <span className="text-amber-300">• Crew Lead</span>
+                <span className="text-[#F5B841]">· Crew Lead</span>
               )}
             </div>
 
             <h3 className="mt-3 font-display text-3xl sm:text-4xl font-semibold text-white">
               {active.name}
               {active.nickname ? (
-                <span className="ml-2 text-lg font-normal text-white/45">
+                <span className="ml-2 text-lg font-normal text-slate-400">
                   (&ldquo;{active.nickname}&rdquo;)
                 </span>
               ) : null}
             </h3>
-            <p className="mt-1 text-sm font-medium text-[#3B82F6]">
+            <p className="mt-1 text-sm font-medium text-[#10B981]">
               {active.role}
             </p>
-            <p className="mt-3 text-sm sm:text-base text-white/65 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
               {active.shortDesc}
             </p>
-            <p className="mt-2 text-xs italic text-white/45">
+            <p className="mt-2 text-xs italic text-slate-400">
               &ldquo;{active.catchphrase}&rdquo;
             </p>
 
             <div className="mt-6 flex items-center justify-center gap-3">
               <Link
                 href={`/agents/${active.slug}`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0077ED] hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0062C4] hover:scale-[1.02]"
               >
                 <span>Meet {active.name}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/#pricing"
-                className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 transition-colors"
+                className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors"
               >
-                Hire the full crew
+                Put your crew to work
               </Link>
             </div>
           </div>

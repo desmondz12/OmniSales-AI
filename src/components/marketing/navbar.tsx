@@ -70,9 +70,9 @@ export function MarketingNavbar() {
             <button
               type="button"
               onClick={() => setCrewOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-900/5 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#0F172A]/5 transition-colors cursor-pointer"
             >
-              <span>AI Crew</span>
+              <span>Your Crew</span>
               <ChevronDown
                 className={cn(
                   "h-3.5 w-3.5 text-slate-500 transition-transform duration-200",
@@ -81,23 +81,22 @@ export function MarketingNavbar() {
               />
             </button>
 
-            {/* Morphing Dropdown Panel */}
             {crewOpen && (
               <div
                 onMouseEnter={handleOpenCrew}
                 onMouseLeave={handleCloseCrew}
-                className="absolute left-1/2 top-full mt-2 w-[560px] -translate-x-1/2 rounded-3xl border border-slate-200/90 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.16)]"
+                className="absolute left-1/2 top-full mt-2 w-[560px] -translate-x-1/2 rounded-3xl border border-slate-200/90 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.14)]"
               >
                 <div className="mb-3 flex items-center justify-between px-2">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Meet The Kairozi Crew (7 AI Agents)
+                    Your 7 Dedicated Kairozi Agents
                   </span>
                   <Link
                     href="/#crew"
                     onClick={() => setCrewOpen(false)}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#0071E3] hover:underline"
                   >
-                    See all
+                    Meet all 7
                     <ArrowRight className="h-3 w-3" />
                   </Link>
                 </div>
@@ -108,7 +107,7 @@ export function MarketingNavbar() {
                       key={agent.slug}
                       href={`/agents/${agent.slug}`}
                       onClick={() => setCrewOpen(false)}
-                      className="group flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-[#F0F3F7]"
+                      className="group flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-[#F8FAFC]"
                     >
                       <div
                         className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-black/5"
@@ -126,13 +125,13 @@ export function MarketingNavbar() {
                             {agent.name}
                           </span>
                           {agent.isLead && (
-                            <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-800">
+                            <span className="rounded-full bg-[#FEF3C7] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-800">
                               Lead
                             </span>
                           )}
                         </div>
                         <p className="truncate text-xs text-slate-500">
-                          {agent.platformShort} • {agent.role.split("—")[0].trim()}
+                          {agent.platformShort} · {agent.role}
                         </p>
                       </div>
                     </Link>
@@ -144,25 +143,25 @@ export function MarketingNavbar() {
 
           <Link
             href="/#automations"
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-900/5 transition-colors"
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#0F172A]/5 transition-colors"
           >
-            Features
+            What They Do
           </Link>
           <Link
             href="/#how-it-works"
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-900/5 transition-colors"
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#0F172A]/5 transition-colors"
           >
-            How it works
+            How It Works
           </Link>
           <Link
             href="/#pricing"
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-900/5 transition-colors"
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#0F172A]/5 transition-colors"
           >
             Pricing
           </Link>
           <Link
             href="/#faq"
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-900/5 transition-colors"
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#0F172A]/5 transition-colors"
           >
             FAQ
           </Link>
@@ -172,13 +171,13 @@ export function MarketingNavbar() {
         <div className="hidden md:flex items-center gap-3">
           <a
             href={DASHBOARD_URL}
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-900/5 transition-colors"
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#0F172A]/5 transition-colors"
           >
             Log in
           </a>
           <Link
             href="/#pricing"
-            className="btn-shine inline-flex h-10 items-center justify-center rounded-full bg-gradient-to-b from-[#0F172A] to-[#100C52] px-5 text-sm font-semibold text-white shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            className="btn-shine inline-flex h-10 items-center justify-center rounded-full bg-[#0071E3] px-5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0062C4] hover:scale-[1.02] active:scale-[0.98]"
           >
             Get Kairozi
           </Link>
@@ -188,7 +187,7 @@ export function MarketingNavbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0F172A] hover:bg-slate-900/5"
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0F172A] hover:bg-[#0F172A]/5"
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -199,7 +198,7 @@ export function MarketingNavbar() {
       {mobileOpen && (
         <div className="md:hidden border-b border-slate-200 bg-white px-5 pb-6 pt-3 shadow-xl max-h-[82vh] overflow-y-auto">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            The Kairozi Crew
+            Your Kairozi Crew
           </p>
           <div className="grid grid-cols-2 gap-2 mb-5">
             {KAIROZI_CREW.map((agent) => (
@@ -207,7 +206,7 @@ export function MarketingNavbar() {
                 key={agent.slug}
                 href={`/agents/${agent.slug}`}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-slate-50/70 p-2"
+                className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-[#F8FAFC] p-2"
               >
                 <img
                   src={agent.image}
@@ -228,8 +227,8 @@ export function MarketingNavbar() {
 
           <div className="flex flex-col gap-1 border-t border-slate-100 pt-3">
             {[
-              { label: "Features", href: "/#automations" },
-              { label: "How it works", href: "/#how-it-works" },
+              { label: "What They Do", href: "/#automations" },
+              { label: "How It Works", href: "/#how-it-works" },
               { label: "Pricing", href: "/#pricing" },
               { label: "FAQ", href: "/#faq" },
             ].map((item) => (
@@ -237,7 +236,7 @@ export function MarketingNavbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#0F172A] hover:bg-slate-50"
+                className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
               >
                 {item.label}
               </Link>
@@ -248,7 +247,7 @@ export function MarketingNavbar() {
             <Link
               href="/#pricing"
               onClick={() => setMobileOpen(false)}
-              className="btn-shine flex h-11 items-center justify-center rounded-full bg-[#0F172A] text-sm font-semibold text-white"
+              className="btn-shine flex h-11 items-center justify-center rounded-full bg-[#0071E3] text-sm font-semibold text-white"
             >
               Get Kairozi
             </Link>

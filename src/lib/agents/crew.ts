@@ -22,7 +22,6 @@ export interface AgentProfile {
   image: string;
   accentColor: string;
   pastelBg: string;
-  darkCardGradient: string;
   badgeTextColor: string;
   stats: Array<{ value: string; label: string }>;
   chatExample: {
@@ -49,72 +48,71 @@ export const KAIROZI_CREW: AgentProfile[] = [
     slug: "dan",
     name: "Dan",
     isLead: true,
-    platform: "All 6 Social Channels",
-    platformShort: "Chief of Staff",
-    role: "Chief of Staff & Morning Brief Lead",
-    catchphrase: "Good morning — here's how the crew did overnight.",
+    platform: "All 6 Channels",
+    platformShort: "Crew Lead",
+    role: "Chief of Staff & Morning Brief",
+    catchphrase: "Good morning. Here is how your online presence performed overnight.",
     shortDesc:
-      "Oversees all 6 social media agents, audits their performance, and sends you one crisp Morning Brief every day.",
+      "Checks in on all six of your agents every morning and sends you one short brief. You see what sold, what got replies, and what needs your okay in two minutes.",
     heroHeadline:
-      "Your AI Chief of Staff who runs your entire social crew and briefs you every morning.",
+      "One manager for your entire online presence. One Morning Brief for you.",
     heroBullets: [
-      "Checks how Watti, Isla, Fabi, Tikka, Xander & Lynn performed overnight",
-      "Delivers one daily Morning Brief with wins, leads, and actions waiting",
-      "Routes brand updates and campaign goals to every agent at once",
+      "Checks how Watti, Isla, Fabi, Tikka, Xander, and Lynn performed overnight",
+      "Sends one clear daily Morning Brief showing leads, replies, and posts waiting",
+      "Shares your promos and business updates across all six agents from one message",
     ],
     image: "/agents/dan.png",
-    accentColor: "#D97706",
+    accentColor: "#F5B841",
     pastelBg: "#FEF3C7",
-    darkCardGradient: "from-amber-500/30 via-slate-900 to-slate-950",
     badgeTextColor: "#B45309",
     stats: [
       { value: "7:00 AM", label: "Daily Morning Brief" },
-      { value: "6", label: "Social Agents Managed" },
-      { value: "100%", label: "Cross-Channel Visibility" },
-      { value: "< 2 min", label: "Executive Daily Sync" },
+      { value: "6", label: "Agents Managed for You" },
+      { value: "2 min", label: "Daily Review Time" },
+      { value: "100%", label: "Channel Visibility" },
     ],
     chatExample: {
-      userMessage: "Dan, how did the crew do last night?",
+      userMessage: "Dan, how did my accounts do last night?",
       agentReply:
-        "Good morning! Overnight Watti closed 4 WhatsApp orders, Isla published your carousel (2.4K saves), Tikka spotted a rising audio trend, and Lynn booked 2 B2B calls. Want me to approve today's 6 scheduled posts?",
-      actionBadge: "Morning Brief Ready • 6/6 Agents Active",
+        "Good morning! Watti closed 4 WhatsApp orders, Isla's carousel hit 2.4K saves, Tikka spotted a rising audio trend for your niche, and Lynn booked 2 B2B calls. Want me to approve today's 6 scheduled posts?",
+      actionBadge: "Morning Brief Ready · 6/6 Agents Active",
     },
     automations: [
       {
-        title: "Morning Brief every day at 7 AM",
+        title: "Your daily 7 AM Morning Brief",
         description:
-          "Dan reviews every DM, comment, post, and lead across WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn and hands you a 60-second executive digest.",
+          "Dan reviews every DM, comment, post, and lead across WhatsApp, Instagram, Facebook, TikTok, X, and LinkedIn. You get one short summary over coffee.",
       },
       {
-        title: "Monitors agent health & response times",
+        title: "Watches response speed and quality",
         description:
-          "Spots stalled threads, flags VIP buyers who need a human touch, and keeps every agent aligned with your brand tone.",
+          "Dan spots stalled chats, flags high-value buyers who need your personal reply, and keeps every agent aligned with your brand voice.",
       },
       {
-        title: "One instruction, six platforms updated",
+        title: "Update one agent, update all six",
         description:
-          "Tell Dan about a new promo or product launch once—he briefs all six specialist agents with tailored angles for their platform.",
+          "Tell Dan about a new offer or price change once. He briefs all six specialists with tailored angles for their own channel.",
       },
       {
-        title: "Weekly growth & revenue scorecards",
+        title: "Clear channel performance tracking",
         description:
-          "Tracks which social channels actually drive conversations and revenue so you double down on what works.",
+          "Stop guessing which app brings customers. Dan shows you which channels actually drove inquiries and revenue this week.",
       },
     ],
     contextCards: [
-      { label: "Brand Voice", detail: "Tone, guardrails & offers synced to all 6 agents" },
-      { label: "Campaign Calendar", detail: "Launches, promos & weekly goals" },
-      { label: "Crew Telemetry", detail: "Live reply speed & conversion tracking" },
-      { label: "VIP Escalations", detail: "High-value leads flagged immediately" },
+      { label: "Your Brand Voice", detail: "Tone, guardrails, and offers shared with all 6 agents" },
+      { label: "Weekly Goals", detail: "Launches, promos, and priority products" },
+      { label: "Live Crew Status", detail: "Reply speed and pending approvals in one view" },
+      { label: "VIP Buyer Alerts", detail: "High-value leads flagged to you immediately" },
     ],
     faq: [
       {
-        q: "How does Dan coordinate with the other 6 agents?",
-        a: "Dan sits above Watti, Isla, Fabi, Tikka, Xander, and Lynn in your shared Kairozi workspace. Whenever you update a goal or ask for status, Dan reads their live activity and syncs instructions across all six.",
+        q: "How does Dan work with the other 6 agents?",
+        a: "Dan supervises Watti, Isla, Fabi, Tikka, Xander, and Lynn inside your Kairozi workspace. When you share a goal or ask for an update, Dan reads their live activity and keeps everyone aligned.",
       },
       {
         q: "What is inside Dan's Morning Brief?",
-        a: "Overnight DMs handled, top-performing posts, hot leads waiting for follow-up, pending approvals, and one recommended focus for the day.",
+        a: "Overnight DMs answered, new leads captured, top-performing posts, items waiting for your approval, and one clear priority for your day.",
       },
     ],
   },
@@ -124,21 +122,20 @@ export const KAIROZI_CREW: AgentProfile[] = [
     platform: "WhatsApp",
     platformShort: "WhatsApp",
     role: "WhatsApp Sales & Chat Manager",
-    catchphrase: "Every chat is a sale waiting to happen.",
+    catchphrase: "Every chat is a customer waiting for a fast answer.",
     shortDesc:
-      "Replies to WhatsApp buyers in seconds, answers product questions, follows up on quiet chats, and closes orders 24/7.",
+      "Replies to your WhatsApp inquiries in seconds so you never lose a ready buyer while you are serving customers or asleep.",
     heroHeadline:
-      "Your dedicated WhatsApp AI agent who turns incoming chats into closed sales 24/7.",
+      "Stop losing WhatsApp buyers because you could not reply in five minutes.",
     heroBullets: [
-      "Instant human-sounding replies to every WhatsApp inquiry day and night",
-      "Qualifies buyers, shares pricing & product details, and sends payment links",
-      "Follows up automatically with customers who went quiet before paying",
+      "Answers pricing, stock, and delivery questions on WhatsApp 24/7",
+      "Follows up politely with customers who went quiet before paying",
+      "Hands off complex or VIP orders to you with a quick summary",
     ],
     image: "/agents/watti.png",
-    accentColor: "#25D366",
+    accentColor: "#10B981",
     pastelBg: "#DCFCE7",
-    darkCardGradient: "from-emerald-500/30 via-slate-900 to-slate-950",
-    badgeTextColor: "#15803D",
+    badgeTextColor: "#047857",
     stats: [
       { value: "< 5s", label: "Average Reply Time" },
       { value: "24/7", label: "Always-On Chat Sales" },
@@ -148,45 +145,45 @@ export const KAIROZI_CREW: AgentProfile[] = [
     chatExample: {
       userMessage: "Watti, follow up with everyone who asked for prices yesterday.",
       agentReply:
-        "On it! I found 11 warm WhatsApp chats from yesterday without a confirmed order. I've drafted personalized check-ins with their exact requested items—ready to send?",
-      actionBadge: "11 Warm Leads Queued • WhatsApp Business",
+        "Done! I found 11 warm WhatsApp chats from yesterday without a confirmed order. I drafted short, friendly check-ins referencing the exact item each person asked about. Ready for me to send?",
+      actionBadge: "11 Warm Leads Ready · WhatsApp Business",
     },
     automations: [
       {
-        title: "Instant WhatsApp DM replies",
+        title: "Instant replies in your real voice",
         description:
-          "Greets every new message naturally in your brand voice, answers FAQs, and shares catalog details without making customers wait.",
+          "Watti greets new WhatsApp messages naturally, shares your catalog and prices, and answers common questions without making buyers wait.",
       },
       {
-        title: "Smart cart & quote follow-ups",
+        title: "Polite follow-ups that recover sales",
         description:
-          "Detects when a buyer stops replying mid-conversation and sends a friendly nudge at the exact right moment.",
+          "When a buyer stops replying mid-conversation, Watti sends a timely nudge so warm leads turn into paid orders.",
       },
       {
-        title: "Seamless human handoff",
+        title: "One-click human takeover",
         description:
-          "Tags complex negotiations or custom bulk orders and alerts Dan and your team with a full chat summary.",
+          "Jump into any WhatsApp thread whenever you want. Watti steps back automatically until you hand the chat back.",
       },
       {
-        title: "Broadcast & status campaign drafts",
+        title: "Restock and promo broadcasts",
         description:
-          "Prepares high-converting WhatsApp Status updates and opt-in customer announcements for launches and restocks.",
+          "Drafts clear WhatsApp Status updates and customer announcements whenever you launch something new.",
       },
     ],
     contextCards: [
-      { label: "Product Catalog", detail: "Prices, stock & delivery options" },
-      { label: "Sales Playbook", detail: "Objection handling & closing scripts" },
-      { label: "Customer History", detail: "Past orders & preferences remembered" },
-      { label: "Escalation Rules", detail: "When to loop in a human closer" },
+      { label: "Your Product Catalog", detail: "Prices, stock, and delivery details" },
+      { label: "Your Sales Style", detail: "Warm replies that sound like your team" },
+      { label: "Customer History", detail: "Past orders and questions remembered" },
+      { label: "Handoff Rules", detail: "Exact triggers for looping you in" },
     ],
     faq: [
       {
-        q: "Does Watti sound robotic on WhatsApp?",
-        a: "No. Watti learns your real tone, greetings, and phrasing so customers feel like they are texting your best sales rep.",
+        q: "Will Watti sound robotic to my WhatsApp customers?",
+        a: "No. Watti learns your real greetings, tone, and common answers so customers feel like they are texting your best sales rep.",
       },
       {
-        q: "Can I jump into a WhatsApp chat anytime?",
-        a: "Yes—you can take over any thread in one click, and Watti pauses automatically on that conversation until you hand it back.",
+        q: "Can I take over a WhatsApp chat myself?",
+        a: "Yes. You can jump into any conversation in one click, and Watti pauses on that thread right away.",
       },
     ],
   },
@@ -196,69 +193,68 @@ export const KAIROZI_CREW: AgentProfile[] = [
     platform: "Instagram",
     platformShort: "Instagram",
     role: "Instagram Content & DM Manager",
-    catchphrase: "Make it scroll-stopping.",
+    catchphrase: "Keep your grid active and your DMs answered every day.",
     shortDesc:
-      "Plans your Instagram grid, writes high-save captions, replies to DMs & story mentions, and converts comments into leads.",
+      "Plans your Instagram posts, writes captions that sound like you, and replies to DMs and comments before interested followers scroll past.",
     heroHeadline:
-      "Your dedicated Instagram AI agent who plans posts, replies to DMs, and grows your brand.",
+      "Keep your Instagram active every week without staring at a blank screen at 9 PM.",
     heroBullets: [
-      "Creates scroll-stopping carousels, Reel scripts, and on-brand captions",
-      "Auto-replies to Instagram DMs, story replies, and comment triggers",
-      "Schedules posts at peak engagement windows and tracks saves & reach",
+      "Plans your carousels, Reel ideas, and on-brand captions ahead of time",
+      "Replies to Instagram DMs, story tags, and 'How much?' comments fast",
+      "Protects your reach during your busiest weeks with consistent posting",
     ],
     image: "/agents/isla.png",
-    accentColor: "#A855F7",
-    pastelBg: "#F3E8FF",
-    darkCardGradient: "from-purple-500/35 via-fuchsia-950/60 to-slate-950",
-    badgeTextColor: "#7E22CE",
+    accentColor: "#0071E3",
+    pastelBg: "#EFF6FF",
+    badgeTextColor: "#0071E3",
     stats: [
-      { value: "4x", label: "Consistent Weekly Posts" },
+      { value: "4x", label: "Weekly Posting Streak" },
       { value: "100%", label: "Comments & DMs Replied" },
-      { value: "2.8x", label: "Higher Story Engagement" },
+      { value: "2.8x", label: "More Story Replies" },
       { value: "24/7", label: "DM Lead Capture" },
     ],
     chatExample: {
-      userMessage: "Isla, plan 4 Instagram posts for this week's drop and answer new DMs.",
+      userMessage: "Isla, plan 4 Instagram posts for this week's offer and answer new DMs.",
       agentReply:
-        "Done! I queued 2 carousels, 1 Reel script, and 1 Story sequence tailored to your aesthetic, plus replied to 19 DMs asking for the launch link.",
-      actionBadge: "4 Posts Scheduled • 19 DMs Answered",
+        "All set! I queued 2 carousels, 1 Reel script, and 1 Story sequence matching your brand style, and I replied to 19 DMs asking for the link.",
+      actionBadge: "4 Posts Queued · 19 DMs Answered",
     },
     automations: [
       {
-        title: "Content calendar & carousel planning",
+        title: "Weekly content calendar ready to approve",
         description:
-          "Maps out your weekly Instagram feed with hooks, slide-by-slide copy, hashtags, and optimal posting times.",
+          "Isla maps out your Instagram posts with slide-by-slide copy, hooks, and posting times so your feed never goes quiet.",
       },
       {
         title: "Comment-to-DM lead capture",
         description:
-          "When followers comment a keyword like 'PRICE' or 'LINK', Isla replies publicly and slides into their DMs instantly.",
+          "When someone comments 'PRICE' or 'INFO' on your post, Isla replies publicly and messages them directly with the details.",
       },
       {
-        title: "Story mention & DM inbox zero",
+        title: "Story mentions and inbox zero",
         description:
-          "Thanks customers who tag you in Stories and answers product questions inside Instagram Direct automatically.",
+          "Thanks customers who tag your brand and answers product questions inside Instagram Direct automatically.",
       },
       {
-        title: "Brand aesthetic memory",
+        title: "Remembers your visual and writing style",
         description:
-          "Remembers your brand colors, visual style, and favorite call-to-actions so every post feels unmistakably yours.",
+          "Isla stores your brand colors, offers, and tone so every post looks and reads like it came straight from your team.",
       },
     ],
     contextCards: [
-      { label: "Brand Kit", detail: "Colors, tone & visual guidelines" },
-      { label: "Top Performing Posts", detail: "Learns from your highest-save content" },
+      { label: "Your Brand Kit", detail: "Colors, tone, and visual preferences" },
+      { label: "Top Posts", detail: "Learns from content your audience saves" },
       { label: "DM Triggers", detail: "Keyword-to-DM flows for launches" },
-      { label: "Content Pillars", detail: "Education, social proof & offers" },
+      { label: "Content Pillars", detail: "Proof, offers, and behind-the-scenes" },
     ],
     faq: [
       {
-        q: "Does Isla post automatically or ask for approval?",
-        a: "You choose per workflow—either review and approve Isla's weekly queue in one tap or let her publish on autopilot.",
+        q: "Does Isla post automatically or let me approve first?",
+        a: "Your choice. Review and approve Isla's weekly queue in one tap, or switch on autopilot whenever you are ready.",
       },
       {
-        q: "Can Isla handle both Instagram comments and DMs?",
-        a: "Yes. Isla replies to post comments, responds to Story replies, and manages full Instagram Direct conversations.",
+        q: "Can Isla handle both comments and DMs?",
+        a: "Yes. Isla replies to post comments, Story replies, and full Instagram Direct conversations.",
       },
     ],
   },
@@ -268,69 +264,68 @@ export const KAIROZI_CREW: AgentProfile[] = [
     platform: "Facebook",
     platformShort: "Facebook",
     role: "Facebook Community Manager",
-    catchphrase: "Let's grow your community.",
+    catchphrase: "Turn every Facebook comment into a real conversation.",
     shortDesc:
-      "Runs your Facebook Page, responds to Messenger inquiries and post comments, and turns page followers into loyal buyers.",
+      "Keeps your Facebook Page active, answers Messenger questions fast, and turns ad comments into buyers instead of letting them sit unanswered.",
     heroHeadline:
-      "Your dedicated Facebook AI agent who keeps your Page active and your Messenger inbox booming.",
+      "Turn Facebook Page followers and ad comments into paying customers.",
     heroBullets: [
-      "Publishes engaging Facebook Page updates, promos, and community polls",
-      "Answers Messenger DMs and ad comments before prospects scroll away",
-      "Hides spam comments and surfaces high-intent buyers to your pipeline",
+      "Answers Messenger inquiries and boosted-post comments in seconds",
+      "Publishes regular Page updates, customer spotlights, and promos",
+      "Hides spam links and flags urgent customer issues to Dan",
     ],
     image: "/agents/fabi.png",
-    accentColor: "#1877F2",
+    accentColor: "#0071E3",
     pastelBg: "#DBEAFE",
-    darkCardGradient: "from-blue-600/35 via-slate-900 to-slate-950",
     badgeTextColor: "#1D4ED8",
     stats: [
       { value: "< 10s", label: "Messenger Response" },
       { value: "100%", label: "Ad Comments Answered" },
-      { value: "24/7", label: "Community Moderation" },
-      { value: "3x", label: "More Page Interactions" },
+      { value: "24/7", label: "Page Moderation" },
+      { value: "3x", label: "More Page Conversations" },
     ],
     chatExample: {
       userMessage: "Fabi, check the comments on our boosted Facebook post.",
       agentReply:
-        "Checked! I answered 14 pricing questions in the comments, sent Messenger checkout info to 9 interested buyers, and hid 3 spam links.",
-      actionBadge: "14 Comments Replied • 9 Messenger Leads",
+        "Checked! I answered 14 pricing questions in the comments, sent Messenger checkout details to 9 interested buyers, and hid 3 spam links.",
+      actionBadge: "14 Comments Replied · 9 Messenger Leads",
     },
     automations: [
       {
-        title: "Facebook Messenger auto-replies",
+        title: "Fast Facebook Messenger replies",
         description:
-          "Replies to every Messenger conversation with accurate product info, opening hours, and booking or payment links.",
+          "Fabi answers Messenger questions with your accurate pricing, hours, and booking or checkout links day and night.",
       },
       {
-        title: "Ad & organic comment management",
+        title: "Paid and organic comment replies",
         description:
-          "Turns 'How much?' and 'Info please' comments on your Facebook ads into instant Messenger sales conversations.",
+          "Stop wasting ad spend on unanswered 'How much?' comments. Fabi replies right away and invites buyers into Messenger.",
       },
       {
-        title: "Consistent Facebook Page publishing",
+        title: "Steady Facebook Page publishing",
         description:
-          "Drafts and schedules weekly Page posts, customer spotlights, and event announcements automatically.",
+          "Drafts and schedules weekly Page posts, offers, and local community updates so your Page stays trusted and active.",
       },
       {
-        title: "Spam & negative-comment triage",
+        title: "Clean spam filtering",
         description:
-          "Filters obvious spam links and alerts Dan immediately if an urgent customer complaint needs founder attention.",
+          "Removes obvious spam links automatically and alerts Dan right away if a real customer needs your personal attention.",
       },
     ],
     contextCards: [
-      { label: "Facebook Page Info", detail: "Offers, hours, locations & links" },
-      { label: "Ad Campaigns", detail: "Context on active boosted posts" },
-      { label: "Community Tone", detail: "Warm, helpful, spam-free replies" },
-      { label: "Messenger Flows", detail: "FAQ answers & lead qualification" },
+      { label: "Your Page Details", detail: "Offers, hours, locations, and links" },
+      { label: "Active Ads", detail: "Context on your current boosted posts" },
+      { label: "Community Tone", detail: "Helpful, clear, spam-free replies" },
+      { label: "Messenger Flows", detail: "FAQ answers and buyer qualification" },
     ],
     faq: [
       {
-        q: "Can Fabi reply to comments on Facebook Ads?",
-        a: "Yes—Fabi monitors both organic Page posts and active ad posts so paid traffic never goes unanswered.",
+        q: "Can Fabi reply to comments on my Facebook Ads?",
+        a: "Yes. Fabi watches both organic Page posts and active boosted posts so your ad traffic gets instant replies.",
       },
       {
         q: "How do I connect my Facebook Page?",
-        a: "One click with official Meta Login inside your Kairozi dashboard—no webhooks or developer setup required.",
+        a: "One click with official Meta Login inside Kairozi. No technical setup required.",
       },
     ],
   },
@@ -340,69 +335,68 @@ export const KAIROZI_CREW: AgentProfile[] = [
     platform: "TikTok",
     platformShort: "TikTok",
     role: "TikTok Trend & Video Manager",
-    catchphrase: "That trend? We're on it.",
+    catchphrase: "Catch the trend while it is still rising.",
     shortDesc:
-      "Spots viral TikTok hooks early, writes punchy short-form scripts, replies to comments & DMs, and keeps your posting streak alive.",
+      "Finds rising TikTok formats for your business, writes short filming scripts with strong opening hooks, and replies to comments fast.",
     heroHeadline:
-      "Your dedicated TikTok AI agent who spots trends early, scripts viral videos, and replies to every comment.",
+      "Grow your business on TikTok without spending hours scrolling for ideas.",
     heroBullets: [
-      "Hunts rising sounds, formats, and hooks tailored to your niche",
-      "Writes 15–60s video scripts with shot lists, captions, and CTAs",
-      "Replies to TikTok comments & DMs fast to boost video velocity",
+      "Brings you rising TikTok hooks and formats tailored to your product",
+      "Writes simple 3-step filming scripts so you can shoot in five minutes",
+      "Replies to TikTok comments and DMs quickly to drive profile clicks",
     ],
     image: "/agents/tikka.png",
-    accentColor: "#7C3AED",
-    pastelBg: "#EDE9FE",
-    darkCardGradient: "from-violet-600/35 via-cyan-950/50 to-slate-950",
-    badgeTextColor: "#6D28D9",
+    accentColor: "#10B981",
+    pastelBg: "#ECFDF5",
+    badgeTextColor: "#047857",
     stats: [
-      { value: "Daily", label: "Trend & Hook Radar" },
-      { value: "30s", label: "Script-to-Shoot Briefs" },
-      { value: "100%", label: "Comment Engagement" },
-      { value: "5x", label: "Faster Content Output" },
+      { value: "Daily", label: "Trend & Hook Ideas" },
+      { value: "5 min", label: "Ready-to-Shoot Scripts" },
+      { value: "100%", label: "Comments Answered" },
+      { value: "5x", label: "Faster Video Output" },
     ],
     chatExample: {
-      userMessage: "Tikka, give me 3 viral TikTok ideas for our product this week.",
+      userMessage: "Tikka, give me 3 TikTok ideas for our product this week.",
       agentReply:
-        "Got 3 bangers ready! Hook #1 uses the 'POV you finally stopped...' format trending right now—complete with a 3-shot filming guide and pinned comment CTA.",
-      actionBadge: "3 Viral Scripts Ready • Trend Match 96%",
+        "I have 3 ready! Idea #1 uses a rising POV hook tailored to your best-seller, complete with a 3-shot filming guide, caption, and pinned comment CTA.",
+      actionBadge: "3 Video Scripts Ready · High Trend Fit",
     },
     automations: [
       {
-        title: "Daily TikTok trend scouting",
+        title: "Daily trend scouting for your niche",
         description:
-          "Surfaces trending formats and hooks in your industry before they peak, adapted directly to your product.",
+          "Tikka filters out the noise and brings you formats that actually fit your business and buyers.",
       },
       {
-        title: "Short-form script & hook generator",
+        title: "Short scripts with 3-second hooks",
         description:
-          "Delivers tight opening 3-second hooks, talking points, on-screen text, and captions ready to film.",
+          "Get clear opening lines, shot lists, captions, and calls to action so filming feels effortless.",
       },
       {
-        title: "Rapid comment & DM engagement",
+        title: "Fast comment and DM replies",
         description:
-          "Replies to viewer questions in the comments right after posting to trigger the algorithm and capture buyer DMs.",
+          "Replies to viewer questions right after you post to keep momentum high and turn curiosity into leads.",
       },
       {
-        title: "Posting cadence & performance tracking",
+        title: "Performance feedback to Dan",
         description:
-          "Tracks watch-time hooks and reports top-performing video angles straight to Dan's Morning Brief.",
+          "Tracks which video hooks bring real profile clicks and reports the winners in Dan's Morning Brief.",
       },
     ],
     contextCards: [
-      { label: "Niche Trends", detail: "Winning hooks & audio styles" },
-      { label: "Creator Persona", detail: "Playful, authentic on-camera voice" },
-      { label: "Product Angles", detail: "Demos, behind-the-scenes & testimonials" },
-      { label: "Comment CTAs", detail: "Pinned replies that drive profile clicks" },
+      { label: "Your Niche Trends", detail: "Winning hooks and short-form angles" },
+      { label: "Your On-Camera Style", detail: "Natural, human, never awkward" },
+      { label: "Product Demos", detail: "Before/afters, proof, and stories" },
+      { label: "Pinned Comment CTAs", detail: "Directs viewers to your link or DM" },
     ],
     faq: [
       {
-        q: "Do I still film the TikTok videos myself?",
-        a: "Tikka hands you the exact hook, 3-step shot list, caption, and hashtags so filming takes 5 minutes—and she handles scheduling, comments, and DMs.",
+        q: "Do I still need to film the videos myself?",
+        a: "Tikka gives you the exact hook, 3-step shot list, and caption so filming takes minutes. She handles scheduling, comments, and DMs.",
       },
       {
         q: "Does Tikka work with TikTok Business accounts?",
-        a: "Yes, Tikka connects directly to your TikTok Business account via official TikTok OAuth.",
+        a: "Yes. Tikka connects directly to your TikTok Business account via official TikTok Login.",
       },
     ],
   },
@@ -413,69 +407,68 @@ export const KAIROZI_CREW: AgentProfile[] = [
     platform: "X (Twitter)",
     platformShort: "X",
     role: "X Real-time & Engagement Manager",
-    catchphrase: "First to the conversation.",
+    catchphrase: "Show up sharp in every conversation that matters.",
     shortDesc:
-      "Writes sharp posts and threads, jumps into relevant industry conversations fast, and grows your authority on X.",
+      "Turns your quick thoughts into sharp X posts and threads, keeps you active in industry discussions, and answers mentions and DMs fast.",
     heroHeadline:
-      "Your dedicated X AI agent who writes sharp threads and keeps you first in every conversation.",
+      "Stay sharp and visible on X every day without living on your phone.",
     heroBullets: [
-      "Drafts punchy daily posts, high-bookmark threads, and quote-tweets",
-      "Monitors key industry voices and prepares witty, on-brand replies",
-      "Turns mentions and X DMs into warm conversations and leads",
+      "Turns rough voice notes or wins into punchy posts and threads",
+      "Surfaces relevant niche conversations with smart reply drafts",
+      "Answers mentions and X DMs promptly while flagging key leads",
     ],
     image: "/agents/xander.png",
-    accentColor: "#EA580C",
-    pastelBg: "#FFEDD5",
-    darkCardGradient: "from-orange-500/30 via-slate-900 to-slate-950",
-    badgeTextColor: "#C2410C",
+    accentColor: "#0F172A",
+    pastelBg: "#F1F5F9",
+    badgeTextColor: "#0F172A",
     stats: [
-      { value: "Daily", label: "Posts & Threads Queued" },
+      { value: "Daily", label: "Posts & Threads Ready" },
       { value: "Real-Time", label: "Conversation Radar" },
       { value: "24/7", label: "Mention & DM Replies" },
-      { value: "0", label: "Generic AI Fluff" },
+      { value: "0", label: "Robotic Buzzwords" },
     ],
     chatExample: {
-      userMessage: "Xan, turn our customer case study into a punchy 6-post X thread.",
+      userMessage: "Xan, turn our customer result into a crisp 5-post X thread.",
       agentReply:
-        "Done—tight hook, zero corporate jargon, real numbers in post 2, and a clean soft CTA at the end. Scheduled for 9:15 AM peak reach.",
-      actionBadge: "6-Post Thread Drafted • Ready for 9:15 AM",
+        "Done. Strong opening hook, real numbers in post 2, zero fluff, and a clean link at the end. Scheduled for 9:15 AM.",
+      actionBadge: "5-Post Thread Ready · 9:15 AM Slot",
     },
     automations: [
       {
-        title: "Daily X posts & viral threads",
+        title: "Daily posts and threads in your voice",
         description:
-          "Turns your rough notes, wins, and product updates into crisp posts and threads written in your real voice.",
+          "Drop a two-line note and Xander turns it into crisp X posts that sound like you, not a generic bot.",
       },
       {
-        title: "High-signal reply queues",
+        title: "Smart reply queue",
         description:
-          "Surfaces trending conversations in your niche and prepares smart, non-spammy replies you can approve in seconds.",
+          "Spots active conversations in your space and prepares concise, value-first replies you can approve in seconds.",
       },
       {
-        title: "Mention & DM triage",
+        title: "Mention and DM triage",
         description:
-          "Answers product questions in replies and X DMs promptly while flagging press, partner, or investor outreach.",
+          "Answers product questions right away and alerts Dan whenever a partner, press contact, or VIP buyer reaches out.",
       },
       {
-        title: "Repurposing across the crew",
+        title: "Cross-channel repurposing",
         description:
-          "Shares your top-performing X takes with Dan so Lynn can expand them for LinkedIn and Isla can turn them into carousels.",
+          "Passes your top-performing X posts to Dan so Lynn can expand them for LinkedIn and Isla can turn them into carousels.",
       },
     ],
     contextCards: [
-      { label: "Founder Voice", detail: "Sharp, direct, zero buzzwords" },
-      { label: "Watchlist Accounts", detail: "Niche leaders & keywords to track" },
-      { label: "Thread Templates", detail: "Case studies, teardowns & hot takes" },
-      { label: "DM Routing", detail: "Lead capture & partner alerts" },
+      { label: "Your Writing Style", detail: "Direct, sharp, zero corporate jargon" },
+      { label: "Key Topics", detail: "Accounts and keywords worth joining" },
+      { label: "Proof Points", detail: "Customer wins and real numbers" },
+      { label: "DM Alerts", detail: "Flags high-value outreach immediately" },
     ],
     faq: [
       {
-        q: "Will Xander post anything risky without my okay?",
-        a: "Never. You can keep Xander in approval mode for replies and hot takes while letting scheduled evergreen posts publish automatically.",
+        q: "Will Xander post replies without my approval?",
+        a: "Never unless you turn autopilot on. Keep replies in 1-tap approval mode while letting approved posts publish on schedule.",
       },
       {
-        q: "Can Xander match my personal writing style?",
-        a: "Yes—feed Xander a few of your favorite past posts and he mirrors your sentence length, humor, and point of view.",
+        q: "Can Xander match my real tone on X?",
+        a: "Yes. Share a few posts you like and Xander mirrors your sentence length, humor, and perspective.",
       },
     ],
   },
@@ -485,69 +478,68 @@ export const KAIROZI_CREW: AgentProfile[] = [
     platform: "LinkedIn",
     platformShort: "LinkedIn",
     role: "LinkedIn Brand & Networking Manager",
-    catchphrase: "Your brand, boardroom-ready.",
+    catchphrase: "Turn your real expertise into inbound B2B leads.",
     shortDesc:
-      "Builds your executive presence on LinkedIn, drafts thought-leadership posts, nurtures B2B comments, and warms up decision-makers.",
+      "Writes grounded LinkedIn posts that build trust with decision-makers, replies to every comment, and follows up with warm inbound DMs.",
     heroHeadline:
-      "Your dedicated LinkedIn AI agent who turns your expertise into B2B authority and inbound pipeline.",
+      "Build real authority on LinkedIn and turn readers into booked calls.",
     heroBullets: [
-      "Writes polished thought-leadership posts, case studies, and company updates",
-      "Engages thoughtfully with comments and key B2B prospects",
-      "Manages LinkedIn inbox follow-ups to book discovery calls",
+      "Turns your client wins and lessons into credible LinkedIn posts",
+      "Engages thoughtfully with every comment to extend your reach",
+      "Follows up with inbound LinkedIn messages to book discovery calls",
     ],
     image: "/agents/lynn.png",
-    accentColor: "#0D9488",
-    pastelBg: "#CCFBF1",
-    darkCardGradient: "from-teal-500/30 via-slate-900 to-slate-950",
-    badgeTextColor: "#0F766E",
+    accentColor: "#0071E3",
+    pastelBg: "#E0F2FE",
+    badgeTextColor: "#0369A1",
     stats: [
-      { value: "3–5x", label: "Weekly Executive Posts" },
+      { value: "3-5x", label: "Weekly Executive Posts" },
       { value: "B2B", label: "Decision-Maker Tone" },
       { value: "100%", label: "Comments Nurtured" },
-      { value: "24/7", label: "Inbound DM Triage" },
+      { value: "24/7", label: "Inbound DM Follow-Up" },
     ],
     chatExample: {
-      userMessage: "Lynn, draft a LinkedIn post about how our clients save 15 hours a week.",
+      userMessage: "Lynn, write a LinkedIn post about how our clients save 12 hours a week.",
       agentReply:
-        "Drafted with a crisp executive hook, 3 concrete takeaways, and a subtle invitation to connect. Also replied to 7 comments on Tuesday's post—2 are VP-level leads.",
-      actionBadge: "Post Ready • 2 VP Leads Flagged",
+        "Drafted with a clear story hook, 3 practical takeaways, and a natural call to connect. I also replied to 7 comments on Tuesday's post. Two are decision-makers asking for a demo.",
+      actionBadge: "Post Ready · 2 Decision-Maker Leads",
     },
     automations: [
       {
-        title: "Executive ghostwriting & carousels",
+        title: "Grounded founder and company posts",
         description:
-          "Transforms quick voice notes or Dan's weekly wins into credible LinkedIn stories that attract clients and partners.",
+          "Lynn turns your real customer outcomes into clear LinkedIn posts without generic corporate clichés.",
       },
       {
-        title: "Thoughtful comment engagement",
+        title: "Thoughtful comment replies",
         description:
-          "Replies to every comment on your LinkedIn posts promptly to extend reach and spark genuine B2B conversations.",
+          "Responds to every comment promptly to keep discussions active and spark genuine business relationships.",
       },
       {
-        title: "Inbound LinkedIn DM qualification",
+        title: "Inbound LinkedIn DM follow-up",
         description:
-          "Welcomes new connections, answers service inquiries, and shares your booking link with qualified decision-makers.",
+          "Welcomes new connections, answers service questions, and shares your booking link with qualified prospects.",
       },
       {
-        title: "Company Page & founder alignment",
+        title: "Personal profile and Company Page sync",
         description:
-          "Coordinates posts between your personal founder profile and company page so both reinforce the same narrative.",
+          "Keeps your founder profile and Company Page working together so buyers trust your brand at first glance.",
       },
     ],
     contextCards: [
-      { label: "Executive Positioning", detail: "Your expertise, stories & ICP" },
-      { label: "Case Studies", detail: "Client outcomes & proof points" },
-      { label: "B2B Offers", detail: "Services, pricing tiers & booking link" },
-      { label: "Network Priorities", detail: "Target industries & decision-makers" },
+      { label: "Your Positioning", detail: "Your expertise, stories, and ideal buyers" },
+      { label: "Client Outcomes", detail: "Case studies and concrete results" },
+      { label: "Your Offers", detail: "Services, pricing tiers, and booking link" },
+      { label: "Target Audience", detail: "Industries and roles you want to reach" },
     ],
     faq: [
       {
-        q: "Can Lynn manage both my personal LinkedIn and Company Page?",
+        q: "Can Lynn manage both my personal profile and Company Page?",
         a: "Yes. Lynn adapts her voice for your personal founder insights while keeping your Company Page polished and consistent.",
       },
       {
-        q: "Does Lynn avoid cringey generic LinkedIn clichés?",
-        a: "Absolutely—Lynn is trained to write clear, grounded, value-first posts based on your real business metrics and stories.",
+        q: "Does Lynn avoid cringey generic LinkedIn posts?",
+        a: "Yes. Lynn writes in plain, grounded business language based on your real stories and numbers.",
       },
     ],
   },
