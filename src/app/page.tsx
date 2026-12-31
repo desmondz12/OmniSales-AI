@@ -4,14 +4,11 @@ import {
   Bot,
   Check,
   Clock,
-  Globe2,
   Layers,
   MessageCircle,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Sun,
-  Wallet,
   X as XIcon,
   Zap,
 } from "lucide-react";
@@ -464,104 +461,39 @@ export default function HomePage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════
-          7B. BUILT FOR CAMEROONIAN BUSINESSES — Editorial Showcase
+          7B. BUILT FOR CAMEROONIAN BUSINESSES — Full-Bleed Minimal Showcase
          ════════════════════════════════════════════════════════════════ */}
       <section
         id="cameroon"
-        className="relative bg-[#F8FAFC] py-24 sm:py-32 text-[#0F172A] border-t border-slate-200/80"
+        className="relative flex min-h-[72vh] sm:min-h-[82vh] lg:min-h-[90vh] w-full items-end justify-center overflow-hidden bg-[#0F172A]"
       >
-        <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/25 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-[#10B981]" />
-              <span>Douala · Yaoundé · Buea · Bamenda · Nationwide</span>
-            </div>
-            <h2 className="mt-5 font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#0F172A]">
-              Built for Cameroonian Businesses
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-              From busy boutiques in Douala to growing brands in Yaoundé and Buea, your customers shop right inside WhatsApp, Instagram, and Facebook. Kairozi is designed for how commerce actually moves here.
-            </p>
-          </div>
+        <img
+          src="/sections/cameroon-businesses.jpg"
+          alt="Built for Cameroonian Businesses with the Kairozi AI crew"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
 
-          {/* Full-bleed framed showcase card so every agent and detail shines */}
-          <div className="mt-12 overflow-hidden rounded-[32px] border border-slate-200/90 bg-white p-2.5 sm:p-3.5 shadow-[0_28px_80px_rgba(15,23,42,0.10)]">
-            <div className="overflow-hidden rounded-[24px] bg-[#0F172A]">
-              <img
-                src="/sections/cameroon-businesses.jpg"
-                alt="Cameroonian business owner working alongside his seven Kairozi AI agents on the shop counter"
-                className="w-full h-auto aspect-[16/9] object-cover"
-              />
-            </div>
+        {/* Dark shadow overlay using Kairozi Secondary (#0F172A) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[#0F172A]/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0F172A] via-[#0F172A]/45 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#0F172A] via-[#0F172A]/75 to-transparent"
+        />
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-3 pt-4 pb-2 sm:px-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
-                  <Sparkles className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="font-display text-sm font-semibold text-[#0F172A]">
-                    Your full 7-agent crew, working behind the counter 24/7
-                  </p>
-                  <p className="text-xs text-slate-500">
-                    Answer buyers fast, post every day, and keep every order moving without hiring a big agency.
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={DASHBOARD_URL}
-                className="btn-shine inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-[#0071E3] px-6 text-sm font-semibold text-white shadow-sm hover:bg-[#0062C4] transition-colors"
-              >
-                Get Started Now
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* 3 Local-Reality Pillars */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              {
-                icon: Globe2,
-                accentBg: "bg-[#0071E3]/10 text-[#0071E3]",
-                title: "Bilingual by default",
-                body: "Your crew replies naturally in English and French, matching the warmth and phrasing your local customers expect.",
-              },
-              {
-                icon: Smartphone,
-                accentBg: "bg-[#10B981]/10 text-[#047857]",
-                title: "WhatsApp-first selling",
-                body: "Buyers here ask prices and delivery fees on WhatsApp first. Watti replies in seconds so you close sales even while you sleep.",
-              },
-              {
-                icon: Wallet,
-                accentBg: "bg-[#0F172A]/10 text-[#0F172A]",
-                title: "Ready for local payments & delivery",
-                body: "Guide customers cleanly through MTN MoMo, Orange Money, and city delivery details while Dan tracks every order for your Morning Brief.",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-sm"
-                >
-                  <div
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${item.accentBg}`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-[#0F172A]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    {item.body}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+        <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 pb-14 sm:pb-20 text-center">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-white drop-shadow-[0_6px_28px_rgba(15,23,42,0.85)]">
+            Built for Cameroonian Businesses
+          </h2>
+          <p className="mt-4 mx-auto max-w-xl text-base sm:text-lg text-slate-200/90 leading-relaxed">
+            Your AI crew answering buyers and growing your online presence. Even while you sleep.
+          </p>
         </div>
       </section>
 
