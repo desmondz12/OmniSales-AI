@@ -43,6 +43,12 @@ const PRIMARY_NAV = [
   { label: "Approvals", href: "/dashboard/approvals", icon: CheckCircle2 },
 ] as const;
 
+const MEMORY_SUB_NAV = [
+  { label: "Knowledge", href: "/dashboard/memory" },
+  { label: "Brand Kit", href: "/dashboard/memory/brand-kit" },
+  { label: "Business Profile", href: "/dashboard/memory/profile" },
+] as const;
+
 const ACTIVE_AUTOMATIONS = [
   {
     id: "auto-wa",
@@ -106,6 +112,9 @@ export function DashboardShell({
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [workspaceOpen, setWorkspaceOpen] = React.useState(false);
   const [notifOpen, setNotifOpen] = React.useState(false);
+  const [memoryOpen, setMemoryOpen] = React.useState(() =>
+    pathname.startsWith("/dashboard/memory") || pathname.startsWith("/memory")
+  );
   const [autoOpen, setAutoOpen] = React.useState(true);
   const [recentOpen, setRecentOpen] = React.useState(true);
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -279,6 +288,80 @@ export function DashboardShell({
             {PRIMARY_NAV.map((item) => {
               const Icon = item.icon;
               const active = isRouteActive(item.href);
+
+              if (item.href === "/dashboard/memory" && !isNarrow) {
+                return (
+                  <div key={item.href}>
+                    <div className="flex items-center">
+                      <Link
+                        href={item.href}
+                        onClick={() => {
+                          setMemoryOpen(true);
+                          if (isMobileDrawer) setMobileOpen(false);
+                        }}
+                        className={cn(
+                          "flex flex-1 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                          active
+                            ? "bg-[#EEF4FB] text-[#0071E3] font-semibold"
+                            : "text-slate-600 hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                        )}
+                      >
+                        <Icon
+                          className={cn(
+                            "h-4 w-4 shrink-0",
+                            active ? "text-[#0071E3]" : "text-slate-400"
+                          )}
+                        />
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMemoryOpen((v) => !v)}
+                        aria-label="Toggle Business Memory menu"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-[#F8FAFC] hover:text-[#0F172A] cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={cn(
+                            "h-3.5 w-3.5 transition-transform duration-200",
+                            memoryOpen && "rotate-180"
+                          )}
+                        />
+                      </button>
+                    </div>
+
+                    {memoryOpen && (
+                      <div className="mt-0.5 ml-4 border-l border-slate-200/80 pl-3 space-y-0.5">
+                        {MEMORY_SUB_NAV.map((sub) => {
+                          const subActive =
+                            sub.href === "/dashboard/memory"
+                              ? pathname === "/dashboard/memory" ||
+                                pathname === "/memory"
+                              : pathname === sub.href ||
+                                pathname === sub.href.replace("/dashboard", "");
+                          return (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              onClick={() =>
+                                isMobileDrawer && setMobileOpen(false)
+                              }
+                              className={cn(
+                                "block rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
+                                subActive
+                                  ? "bg-[#EEF4FB] text-[#0071E3] font-semibold"
+                                  : "text-slate-500 hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                              )}
+                            >
+                              {sub.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={item.href}
