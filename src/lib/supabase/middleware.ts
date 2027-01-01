@@ -76,6 +76,7 @@ export async function updateSession(request: NextRequest) {
   const isDashboardSubdomain = hostname === "dashboard.kairozi.com";
   const isAdminSubdomain = hostname === "admin.kairozi.com";
   const isAuthPage = pathname === "/login" || pathname === "/signup";
+  const isOnboardingPage = pathname === "/onboarding";
 
   // ── 1. admin.kairozi.com: Admin-only Command Center ──
   if (isAdminSubdomain) {
@@ -154,6 +155,15 @@ export async function updateSession(request: NextRequest) {
       return NextResponse.redirect(new URL(targetPath, request.url));
     }
 
+    if (isOnboardingPage) {
+      if (!isAuthenticated) {
+        const url = request.nextUrl.clone();
+        url.pathname = "/login";
+        return NextResponse.redirect(url);
+      }
+      return supabaseResponse;
+    }
+
     if (pathname === "/") {
       return rewritePreservingCookies(request, "/dashboard", supabaseResponse);
     }
@@ -184,6 +194,15 @@ export async function updateSession(request: NextRequest) {
       url.search = "";
       return NextResponse.redirect(url);
     }
+  }
+
+  if (isOnboardingPage) {
+    if (!isAuthenticated) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      return NextResponse.redirect(url);
+    }
+    return supabaseResponse;
   }
 
   if (

@@ -31,6 +31,7 @@ function GoogleIcon() {
 
 export function SignupForm() {
   const router = useRouter();
+  const businessInputRef = React.useRef<HTMLInputElement>(null);
   const [businessName, setBusinessName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -42,6 +43,13 @@ export function SignupForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanedBusiness = businessName.trim();
+    if (!cleanedBusiness) {
+      setError("Please enter your business name.");
+      businessInputRef.current?.focus();
+      return;
+    }
+
     setError(null);
     setLoading(true);
 
@@ -54,7 +62,8 @@ export function SignupForm() {
         password,
         options: {
           data: {
-            business_name: businessName.trim(),
+            business_name: cleanedBusiness,
+            kairozi_onboarded: true,
           },
           emailRedirectTo: callbackUrl.toString(),
         },
@@ -86,10 +95,28 @@ export function SignupForm() {
   };
 
   const handleGoogleSignIn = async () => {
+    const cleanedBusiness = businessName.trim();
+    if (!cleanedBusiness) {
+      setError(
+        "Please enter your business name before continuing with Google."
+      );
+      businessInputRef.current?.focus();
+      return;
+    }
+
     setError(null);
     setGoogleLoading(true);
 
     try {
+      // Pass mode and business name via short-lived cookies so callback URL stays clean.
+      const secureFlag =
+        window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `kairozi_auth_mode=signup; Path=/; Max-Age=600; SameSite=Lax${secureFlag}`;
+      document.cookie = `kairozi_pending_business_name=${encodeURIComponent(
+        cleanedBusiness
+      )}; Path=/; Max-Age=600; SameSite=Lax${secureFlag}`;
+      document.cookie = `kairozi_auth_next=; Path=/; Max-Age=0; SameSite=Lax${secureFlag}`;
+
       const supabase = createClient();
       const callbackUrl = new URL("/auth/callback", window.location.origin);
 
@@ -165,15 +192,19 @@ export function SignupForm() {
             htmlFor="signup-business"
             className="mb-1.5 block text-xs font-semibold text-slate-700"
           >
-            Business name
+            Business name <span className="text-[#0071E3]">*</span>
           </label>
           <input
+            ref={businessInputRef}
             id="signup-business"
             type="text"
             required
             autoComplete="organization"
             value={businessName}
-            onChange={(e) => setBusinessName(e.target.value)}
+            onChange={(e) => {
+              setBusinessName(e.target.value);
+              if (error) setError(null);
+            }}
             placeholder="e.g. Softouch Beauty"
             className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-[#0F172A] placeholder:text-slate-400 outline-none transition-colors focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/15"
           />
@@ -267,8 +298,11 @@ export function SignupForm() {
         )}
         <span>Continue with Google</span>
       </button>
+      <p className="mt-2.5 text-center text-[11px] text-slate-400">
+        Enter your business name above first when signing up with Google.
+      </p>
 
-      <p className="mt-7 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-500">
         Already have an account?{" "}
         <Link
           href="/login"

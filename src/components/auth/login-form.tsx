@@ -42,8 +42,14 @@ export function LoginForm() {
   const [loading, setLoading] = React.useState(false);
   const [googleLoading, setGoogleLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(
-    urlErrorDescription || (urlError ? "Sign in failed. Please try again." : null)
+    urlErrorDescription ||
+      (urlError === "account_not_found"
+        ? "No Kairozi account found for this Google email. Please sign up first."
+        : urlError
+          ? "Sign in failed. Please try again."
+          : null)
   );
+  const isAccountNotFound = urlError === "account_not_found";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,11 +97,21 @@ export function LoginForm() {
     setGoogleLoading(true);
 
     try {
+      // Use short-lived cookies so the callback URL stays clean for strict Supabase Redirect URL matching.
+      const secureFlag =
+        window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `kairozi_auth_mode=login; Path=/; Max-Age=600; SameSite=Lax${secureFlag}`;
+      document.cookie = `kairozi_pending_business_name=; Path=/; Max-Age=0; SameSite=Lax${secureFlag}`;
+      if (redirectTo && redirectTo.startsWith("/")) {
+        document.cookie = `kairozi_auth_next=${encodeURIComponent(
+          redirectTo
+        )}; Path=/; Max-Age=600; SameSite=Lax${secureFlag}`;
+      } else {
+        document.cookie = `kairozi_auth_next=; Path=/; Max-Age=0; SameSite=Lax${secureFlag}`;
+      }
+
       const supabase = createClient();
       const callbackUrl = new URL("/auth/callback", window.location.origin);
-      if (redirectTo && redirectTo.startsWith("/")) {
-        callbackUrl.searchParams.set("next", redirectTo);
-      }
 
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -135,7 +151,17 @@ export function LoginForm() {
           className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{error}</span>
+          <div className="space-y-1">
+            <p>{error}</p>
+            {isAccountNotFound && (
+              <Link
+                href="/signup"
+                className="inline-block font-semibold text-[#0071E3] hover:underline"
+              >
+                Create your account now
+              </Link>
+            )}
+          </div>
         </div>
       )}
 
