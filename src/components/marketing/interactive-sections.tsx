@@ -163,6 +163,8 @@ export function HowItWorksSection() {
   const [activeStep, setActiveStep] = React.useState(0);
   const [stepProgress, setStepProgress] = React.useState(0);
   const trackRef = React.useRef<HTMLDivElement>(null);
+  const stickyRef = React.useRef<HTMLDivElement>(null);
+  const touchStartX = React.useRef<number | null>(null);
 
   React.useEffect(() => {
     let rafId = 0;
@@ -170,10 +172,12 @@ export function HowItWorksSection() {
     const updateOnScroll = () => {
       rafId = 0;
       const track = trackRef.current;
-      if (!track) return;
+      const sticky = stickyRef.current;
+      if (!track || !sticky) return;
 
       const rect = track.getBoundingClientRect();
-      const scrollable = track.offsetHeight - window.innerHeight;
+      const stickyH = sticky.offsetHeight || window.innerHeight;
+      const scrollable = track.offsetHeight - stickyH;
       if (scrollable <= 0) return;
 
       const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
@@ -206,19 +210,40 @@ export function HowItWorksSection() {
   }, []);
 
   const handleSelectStep = (idx: number) => {
-    setActiveStep(idx);
+    const clamped = Math.min(STEPS.length - 1, Math.max(0, idx));
+    setActiveStep(clamped);
     const track = trackRef.current;
-    if (!track) return;
+    const sticky = stickyRef.current;
+    if (!track || !sticky) return;
 
     const trackTop = track.getBoundingClientRect().top + window.scrollY;
-    const scrollable = track.offsetHeight - window.innerHeight;
+    const stickyH = sticky.offsetHeight || window.innerHeight;
+    const scrollable = track.offsetHeight - stickyH;
     if (scrollable <= 0) return;
 
-    const targetRatio = (idx + 0.15) / STEPS.length;
+    const targetRatio = (clamped + 0.18) / STEPS.length;
     window.scrollTo({
       top: trackTop + scrollable * Math.min(0.98, targetRatio),
       behavior: "smooth",
     });
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const startX = touchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX !== null && endX !== null) {
+      const delta = startX - endX;
+      if (delta > 45 && activeStep < STEPS.length - 1) {
+        handleSelectStep(activeStep + 1);
+      } else if (delta < -45 && activeStep > 0) {
+        handleSelectStep(activeStep - 1);
+      }
+    }
+    touchStartX.current = null;
   };
 
   const currentStep = STEPS[activeStep];
@@ -237,18 +262,25 @@ export function HowItWorksSection() {
         </p>
       </div>
 
-      {/* Scroll runway on both mobile & desktop for smooth sticky step transitions (Sintra-style) */}
-      <div ref={trackRef} className="relative h-[260vh] lg:h-[300vh]">
-        <div className="sticky top-[72px] lg:top-0 h-[calc(100svh-72px)] lg:h-auto lg:min-h-screen flex items-center py-4 lg:py-16">
+      {/* Scroll runway on both mobile & desktop — solid #0F172A sticky layer prevents iOS Safari white compositor glitches */}
+      <div ref={trackRef} className="relative h-[250vh] lg:h-[300vh] bg-[#0F172A]">
+        <div
+          ref={stickyRef}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="sticky top-0 isolate h-[100dvh] lg:h-auto lg:min-h-screen w-full bg-[#0F172A] flex items-center pt-16 pb-6 lg:py-16 overflow-hidden touch-pan-y"
+        >
           <div className="mx-auto w-full max-w-[1220px] px-5 sm:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-5 lg:gap-16">
-              {/* Left / Top on mobile: Large floating 3D iPhone stage */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 lg:gap-16">
+              {/* Left / Top on mobile: Large floating 3D iPhone stage (pure CSS radial glow, zero filter:blur iOS artifacts) */}
               <div className="lg:col-span-6 flex justify-center">
-                <div className="relative flex h-[45svh] max-h-[410px] sm:h-[52svh] sm:max-h-[480px] lg:h-[min(78vh,740px)] lg:max-h-none w-full items-center justify-center">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 m-auto h-[260px] w-[200px] lg:h-[420px] lg:w-[320px] rounded-full bg-[#0071E3]/22 blur-[90px] lg:blur-[110px]"
-                  />
+                <div
+                  className="relative flex h-[48dvh] max-h-[430px] sm:h-[54dvh] sm:max-h-[500px] lg:h-[min(78vh,740px)] lg:max-h-none w-full items-center justify-center"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 50% 50%, rgba(0,113,227,0.22) 0%, rgba(15,23,42,0) 64%)",
+                  }}
+                >
                   {STEPS.map((step, idx) => {
                     const isActive = idx === activeStep;
                     const isPast = idx < activeStep;
@@ -257,13 +289,14 @@ export function HowItWorksSection() {
                         key={step.num}
                         src={step.mockupImage}
                         alt={step.mockupAlt}
+                        decoding="async"
                         className={cn(
-                          "absolute inset-0 m-auto h-full w-auto max-w-full object-contain select-none drop-shadow-[0_28px_56px_rgba(0,0,0,0.6)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+                          "absolute inset-0 m-auto h-full w-auto max-w-full object-contain select-none transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                           isActive
                             ? "opacity-100 scale-100 translate-y-0 z-10"
                             : isPast
-                              ? "opacity-0 scale-[0.96] -translate-y-8 pointer-events-none z-0"
-                              : "opacity-0 scale-[0.96] translate-y-8 pointer-events-none z-0"
+                              ? "opacity-0 scale-[0.96] -translate-y-4 pointer-events-none z-0"
+                              : "opacity-0 scale-[0.96] translate-y-4 pointer-events-none z-0"
                         )}
                       />
                     );
@@ -271,9 +304,9 @@ export function HowItWorksSection() {
                 </div>
               </div>
 
-              {/* Mobile: Sintra-style centered active step caption + tap dots below phone */}
-              <div className="lg:hidden text-center mx-auto max-w-md px-2">
-                <div className="mb-3 flex items-center justify-center gap-2">
+              {/* Mobile: Fixed-height centered caption + tap dots so phone never jumps */}
+              <div className="lg:hidden text-center mx-auto w-full max-w-md px-2">
+                <div className="mb-3 flex items-center justify-center gap-2.5">
                   {STEPS.map((step, idx) => {
                     const isActive = idx === activeStep;
                     return (
@@ -284,13 +317,13 @@ export function HowItWorksSection() {
                         aria-label={`Step ${step.num}: ${step.title}`}
                         className={cn(
                           "h-2 rounded-full transition-all duration-300 cursor-pointer",
-                          isActive ? "w-8 bg-[#0071E3]" : "w-2 bg-white/25 hover:bg-white/45"
+                          isActive ? "w-9 bg-[#0071E3]" : "w-2.5 bg-white/25 hover:bg-white/45"
                         )}
                       />
                     );
                   })}
                 </div>
-                <div key={currentStep.num} className="animate-fade-up">
+                <div className="min-h-[144px] flex flex-col justify-start">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
                     Step {currentStep.num} of {STEPS.length}
                   </span>
